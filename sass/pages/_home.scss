@@ -13,12 +13,12 @@
     position: relative;
     display: block;
     
-    #aboutTitle {   
+    #hero-title {   
         position: absolute;
         top: 20%;
         left: 0;
         width: 100vw;
-        background-color: black;
+        background-color: rgb(20, 0, 0);
         padding: 15px 0;
         z-index: 1;
         
@@ -45,3 +45,17 @@
     }
 
     }
+
+    @media (max-width: 500px) {
+    
+    #hero-title-header {
+            
+        #aboutTitle {   
+            padding:0;
+        }
+
+        img {
+            max-height: 150px
+        }
+    }
+}
