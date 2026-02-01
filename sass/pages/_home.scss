@@ -1,0 +1,47 @@
+@use '../base/baseStyles' as a;
+@use '../components/fonts' as f;
+
+#hero-section {
+    display: flex;
+    flex-direction: column;
+    width: 80vw;
+    align-items: center;
+    margin: 20px auto 20px auto;
+}
+
+#hero-title-header {
+    position: relative;
+    display: block;
+    
+    #aboutTitle {   
+        position: absolute;
+        top: 20%;
+        left: 0;
+        width: 100vw;
+        background-color: black;
+        padding: 15px 0;
+        z-index: 1;
+        
+        h3 {
+            margin: 0;
+            padding-left: 10%;
+        }
+    }
+    
+    img {
+        min-width: 100vw;
+        object-fit: cover;
+        max-height: 300px;
+        object-position: bottom;
+        display: block;
+    }
+}
+
+@media (max-width: 900px) {
+    #hero-title-header {
+        img {
+            max-height: 200px
+        }
+    }
+
+    }
