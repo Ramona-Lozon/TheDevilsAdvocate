@@ -1,8 +1,10 @@
 @use '../base/baseStyles' as a;
+@use '../components/fonts' as f;
 
-// #contact-section {
-//     background-color: a.$primary-color;
-// }
+#contact-section {
+    display: flex;
+    justify-content: center;
+}
 
 #contactTitle {
         margin: 10px auto 10px 10vw;
