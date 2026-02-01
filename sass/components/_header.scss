@@ -17,13 +17,17 @@ header {
     margin: 15px;
     opacity: 0.4;
     }
-     img{width: 60px;}
-     #hamburger {
+     img{ 
+        width: 60px;
+    }
+    
+    #hamburger {
         display: flex;
         height: 50px;
         margin-left: auto;
      }
-     nav {
+    
+    nav {
         margin-left: auto;
         display: none;
         a {

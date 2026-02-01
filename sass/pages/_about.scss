@@ -5,17 +5,42 @@
 }
 
 #aboutTitle {
-    margin: 10px auto 10px 10vw;
+
 }
 
 #zoe-selfie {
     display: flex;
     img {
-        width: 30vw;
+  max-width: 500px;
+  max-height: 745px;
+  aspect-ratio: 9/12;
+display: block;
         border-radius: 20px;
                 margin: 10px 10px 10px 10vw;
 }}
 
-#description {
-    //  margin: 10px auto 10px 10vw;
+@media (max-width: 900px) {
+#zoe-selfie {
+flex-direction: column;
+align-items: center;
+margin: 0;
+        div {
+            text-align: center;
+            margin: 50px auto 50px auto; 
+        }
+        img {
+            margin: 0;
+        }
+    }
+
+#about-section {
+    width: 80vw;
+}
+
+#smooth-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 }
