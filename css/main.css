@@ -42,6 +42,10 @@ body {
   color: black;
 }
 
+@font-face {
+  font-family: "mazius";
+  src: url("../../fonts/mazius-display-main/fonts/MaziusDisplay-Regular.woff") format("woff");
+}
 .title-font {
   color: darkred;
   font-family: "capellina-caps", serif;
@@ -54,7 +58,7 @@ body {
 
 .paragraph-text {
   color: darkred;
-  font-family: "capellina-caps", serif;
+  font-family: "mazius", serif;
   font-size: 25px;
 }
 
