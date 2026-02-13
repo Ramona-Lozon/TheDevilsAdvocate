@@ -1,6 +1,12 @@
 @use '../base/baseStyles' as a;
 
+@font-face {
+  font-family: 'mazius';
+  src: url('../../fonts/mazius-display-main/fonts/MaziusDisplay-Regular.woff') format('woff');
+}
+
 $primary-font: "capellina-caps", serif;
+$secondary-font:"mazius";
 
 .title-font {
     color: a.$secondary-color;
@@ -14,7 +20,7 @@ $primary-font: "capellina-caps", serif;
 
 .paragraph-text {
     color: a.$secondary-color;
-    font-family: "capellina-caps", serif;
+    font-family: "mazius", serif;
     font-size: 25px;
 }
 
