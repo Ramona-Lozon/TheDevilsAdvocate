@@ -1,23 +1,5 @@
-//lightbox
-(() => {
-const lightBox = document.querySelector("#lightbox");
-const lightBoxTrigger = document.querySelector("#hamburger");
-const closeBtn = document.querySelectorAll('#close-button, .lightboxLink');
+import { lightBox } from "./modules/lightbox";
 
-function openLightbox() {
-  console.log('open lightbox')
-  lightBox.style.display = 'flex';
+if (page === 'home') {
+lightBox();
 }
-
-function closeLightbox() {
-  console.log('close lightbox')
-  lightBox.style.display = 'none';
-}
-
-lightBoxTrigger.addEventListener('click', openLightbox);
-closeBtn.forEach(Btn => {
-Btn.addEventListener('click', closeLightbox);
-});
-
-})();
-
