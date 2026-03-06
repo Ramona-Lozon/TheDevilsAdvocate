@@ -102,7 +102,7 @@ nav {
   width: 50px;
   height: 50px;
   margin-left: 10px;
-  background-image: url("/images/TDALogo.svg");
+  background-image: url("../../images/TDALogo.svg");
   background-repeat: no-repeat;
 }
 
@@ -312,6 +312,10 @@ nav:hover #logo:hover {
 
 #send-button {
   margin: 10px 0 10px 0;
+}
+
+#feedback {
+  color: darkred;
 }
 
 #about-section {
