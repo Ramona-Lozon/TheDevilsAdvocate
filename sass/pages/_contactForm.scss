@@ -1,19 +1,33 @@
 @use '../base/baseStyles' as a;
 @use '../components/fonts' as f;
 
+#contact-body {
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
 #contact-section {
     display: flex;
     justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 }
 
 #contactTitle {
-        margin: 10px auto 10px 10vw;
+        margin: 10px 0 10px 0;
 }
 
 .input-form {
-    align-items: left;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
 }
 .form-box {
@@ -26,12 +40,12 @@
     height:auto;
     overflow: hidden;
     text-align: center;
-    margin: 10px auto 10px 10vw;
-    width: 40vw;
+    margin: 10px 0 10px 0;
+    width: 300px;
 }
 
 #send-button {
-       margin: 10px auto 10px 10vw;
+       margin: 10px 0 10px 0;
 }
 
 

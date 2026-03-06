@@ -3,44 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- favicons -->
-<link rel="icon" type="image/favicon" href="/favicon.ico">
-<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="The Devil's Advocate" />
-<link rel="manifest" href="/site.webmanifest" />
-
+    <link rel="icon" type="image/favicon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="The Devil's Advocate" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>The Devils Advocate</title>
     <link rel="stylesheet" href="https://use.typekit.net/fcp0bnp.css">
     <link href="css/main.css" rel="stylesheet">
-    <script defer src="js/main.js"></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 
 <header class="header">
     <nav>
-<a href="#top"><img src="images/TDALogo.svg" alt="The Devil's Advocate Logo"></a>
+        <a href="index.html" id="logo"></a>
+        <a id="tda-title" href="index.html" class="plain-text"><h3 class="title-font">The Devil's Advocate</h3></a>
+    
+        <a class="m-l-nav-item" id="about-nav" href="about.html">About</a>
+        <a class="m-l-nav-item" id="contact-nav" href="contact.html">Contact</a>
 
-<a  href="#top" class="plain-text">
-    <h3 class="title-font">The Devil's Advocate</h3>
-</a>
-    <div><a class="m-l-nav-item" href="about.html">About</a></div>
-    <div><a class="m-l-nav-item" href="contact.html">Contact</a></div>
-
-<div id="hamburger">
+<div class="hamburger">
         <span></span>
         <span></span>
         <span></span>
 </div>
-    <ul class="hamburger-dropdown">
-        <li><a href="#about-section">About</a></li>
-        <li><a href="#contact-section">Contact</a></li>
-    </ul>
-    </nav>
-</header>
 
+    <ul class="hamburger-dropdown">
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
 
 <body data-page="home">
 <!-- stylize the sigil of lucifer, have it be more visually distinct, slap it on over a cartoon flame/heart maybe a flaming heart -->
@@ -106,30 +102,9 @@
                     
             </article>
 
-            <!-- contact section-->
-            <article id="contact-section">
-
-                <p class="paragraph-text">
-                    Email me at: Zoe@TheDevilYouKnow.ca
-                </p>
-                <!--<h3 class="title-font" id="contactTitle">Contact</h3>
-
-            <form class="input-form" method="post" action="sendmail.php">
-                <input class="form-box invisible" type="text" name="name" id="name" placeholder="name" action="sendmail.php"><br><br>
-                <input class="form-box invisible" type="text" name="org" id="org" placeholder="organization" action="sendmail.php"><br><br>
-                <input class="form-box invisible" type="email" name="email" id="email" placeholder="email" action="sendmail.php"><br><br>
-                <textarea class="form-box invisible" name="msg" style="height:auto;" id="msg" placeholder="message" action="sendmail.php"></textarea><br><br>
-                <input class="button invisible" id="send-button" type="submit" value="Send"><br><br><br><br>
-            </form>-->   
-            </article>
-
     <footer>
 
         <div><a href="https://github.com/Ramona-Lozon">Site Made by Ramona Lozon</a></div>
-            <!-- <nav class="navMenu" id="navLinks">
-                    <a href="#about-section">About</a>
-                    <a href="#contact-section">Contact</a>
-                    </nav> -->
     </footer>
     </div>
     </div>
