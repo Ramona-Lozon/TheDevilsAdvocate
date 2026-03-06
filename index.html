@@ -16,31 +16,38 @@
     <title>The Devils Advocate</title>
     <link rel="stylesheet" href="https://use.typekit.net/fcp0bnp.css">
     <link href="css/main.css" rel="stylesheet">
+    <script defer src="js/main.js"></script>
 </head>
 
-<header>
+<header class="header">
+    <nav>
 <a href="#top"><img src="images/TDALogo.svg" alt="The Devil's Advocate Logo"></a>
-<a  href="#top" class="plain-text"><h3 class="title-font">The Devil's Advocate</h3></a>
-<div id="hamburger"><img src="images/hamburgerForZoe.svg" alt="Mobile Menu Toggle"></div>
-    <nav class="navMenu" id="navLinks">
-            <a href="#about-section">About</a>
-            <a href="#contact-section">Contact</a>
-            </nav>
+
+<a  href="#top" class="plain-text">
+    <h3 class="title-font">The Devil's Advocate</h3>
+</a>
+    <div><a class="m-l-nav-item" href="about.html">About</a></div>
+    <div><a class="m-l-nav-item" href="contact.html">Contact</a></div>
+
+<div id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+</div>
+    <ul class="hamburger-dropdown">
+        <li><a href="#about-section">About</a></li>
+        <li><a href="#contact-section">Contact</a></li>
+    </ul>
+    </nav>
 </header>
 
+
 <body data-page="home">
-    
-    <div id="smooth-wrapper">
-    <div id="smooth-content">
 <!-- stylize the sigil of lucifer, have it be more visually distinct, slap it on over a cartoon flame/heart maybe a flaming heart -->
 
-      <!-- Nav lightbox -->
-  <div id="lightbox" class="lightbox">
-    <span id="close-button" class="close-btn">&times;</span>
-    <a class="lightboxLink" href="#about-section">About</a>
-    <a class="lightboxLink" href="#contact-section">Contact</a>
-  </div>
-                    <section id="hero-section">
+      <!-- Nav  -->
+
+    <section id="hero-section">
    
         <div id="hero-title-header">
             <div  id="hero-title">
@@ -48,7 +55,7 @@
                     The Devil's Advocate
                         </h3>
                             </div>
-                                <img src="images/pexels-scottwebb-1022933.jpg" alt="london at night">
+                                <img src="images//Fotogenic_b93bdc34-2fb6-4805-adc4-f259fe8bb0bf.jpg" alt="london at night">
                             </div>
 
                         <article>
@@ -126,9 +133,5 @@
     </footer>
     </div>
     </div>
-    <script src="js/main.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollSmoother.min.js"></script> -->
 </body>
 </html>
