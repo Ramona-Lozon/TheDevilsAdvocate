@@ -45,7 +45,8 @@
                 <!-- contact section-->
             <article id="contact-section">
             <h3 class="title-font" id="contactTitle">Contact</h3>
-                <form   class="input-form" 
+                <form   id="contactForm"
+                        class="input-form" 
                         method="post" 
                         action="includes/scripts/sendmail.php">
                 <input  class="form-box" 
@@ -67,11 +68,14 @@
                         placeholder="message">
             </textarea>
             <br><br>
+
     <input  class="button" 
             id="send-button" 
             type="submit" 
             value="Send">
+
     <br><br>
+    <div id="feedback"></div>
     </form> 
 </article>
 </main>

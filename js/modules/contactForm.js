@@ -13,7 +13,7 @@ export function contactForm() {
 
         console.log(formdata);
 
-        fetch('sendmail.php', {
+        fetch('includes/scripts/sendmail.php', {
             method: 'POST',
             body: formdata,
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
@@ -28,6 +28,9 @@ export function contactForm() {
                 feedBack.textContent = data.message;
                 feedBack.classList.add('success');
                 form.reset();
+        setTimeout(() => {
+            window.location.href = 'contact.html';
+        }, 2000);
             } else {
                 feedBack.textContent = data.message;
                 feedBack.classList.add('error');

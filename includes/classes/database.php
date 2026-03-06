@@ -55,7 +55,7 @@ class database
             'username' => 'root',
             'password' => '',
             'host' => 'localhost',
-            'database' => 'portfolio_case_file',
+            'database' => 'the_devils_advocate',
             'port' => '3306'
         ];
     }
