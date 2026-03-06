@@ -1,0 +1,12 @@
+{
+    "name": "ramona/thedevilsadvocate",
+    "description": "Zoe Beecham's accounting website",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ramona"
+        }
+    ],
+    "require": {}
+}
