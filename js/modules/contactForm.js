@@ -20,7 +20,7 @@ export function contactForm() {
         })
         .then(response => {
                 console.log('Status:', response.status);
-                return response.text();
+                return response.json();
         })
         .then(data => {
             console.log('Raw response:', data);

@@ -43,10 +43,10 @@ class database
     {
         //web
         // return [
-        //     'username' => 'thede519_txtp126',
-        //     'password' => 'b1lly-g0@t',
+        //     'username' => 'thede519_',
+        //     'password' => ' ',
         //     'host' => 'localhost',
-        //     'database' => 'thede519_portfolio_case_file',
+        //     'database' => 'thede519_',
         //     'port' => '3306'
         // ];
 
