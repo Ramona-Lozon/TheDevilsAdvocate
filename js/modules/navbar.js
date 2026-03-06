@@ -38,25 +38,25 @@ function closeMenu() {
         }, {once: true});
     }
 }
-    hamburger.addEventListener('click', toggleMenu);
+    hamburger.addEventListener('click', toggleMenu, console.log("hamburger clicked"));
 
-let lastScroll = 0;
+// let lastScroll = 0;
 
-window.addEventListener('scroll', () => {
-  const current = window.scrollY;
+// window.addEventListener('scroll', () => {
+//   const current = window.scrollY;
 
-  if (current > lastScroll && current > 80) {
-    header.classList.add('slideUp');
-  } else if (current < lastScroll) {
-    header.classList.remove('slideUp');
-  }
+//   if (current > lastScroll && current > 80) {
+//     header.classList.add('slideUp');
+//   } else if (current < lastScroll) {
+//     header.classList.remove('slideUp');
+//   }
 
-  lastScroll = current;
-});
+//   lastScroll = current;
+// });
 
-document.addEventListener('mousemove', (e) => {
-  if (e.clientY < 80) {   
-    header.classList.remove('slideUp');
-  }
-});
+// document.addEventListener('mousemove', (e) => {
+//   if (e.clientY < 80) {   
+//     header.classList.remove('slideUp');
+//   }
+// });
     }

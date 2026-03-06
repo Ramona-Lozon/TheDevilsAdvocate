@@ -1,11 +1,9 @@
-import { lightBox } from "./modules/lightbox";
-import { navbar } from './modules/navbar';
+import { navbar } from './modules/navbar.js';
 
-
-if (page === 'home') {
-lightBox();
-navbar();
-} else if (page === 'about') {
-lightBox();
-navbar();
+if (document.body.dataset.page === 'home') {
+    navbar();
+} else if (document.body.dataset.page === 'about') {
+    navbar();
+} else if (document.body.dataset.page === 'contact') {
+    navbar();
 }
