@@ -323,7 +323,7 @@ nav:hover #logo:hover {
   flex-direction: column;
   width: 80vw;
   justify-content: center;
-  margin: 10px auto 10px auto;
+  margin: 100px auto 10px auto;
 }
 
 #about-title {
@@ -418,16 +418,49 @@ nav:hover #logo:hover {
   display: block;
 }
 
-@media (max-width: 900px) {
-  #hero-title-header img {
-    max-height: 200px;
-  }
+#bottom-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
+#bottom-nav h3 a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background-color: rgba(0, 0, 0, 0);
+  color: darkred;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 15px;
+  border: solid 1px darkred;
+}
+#bottom-nav h3 a:hover {
+  background-color: darkred;
+  color: black;
+  border: solid 1px black;
+}
+
 @media (max-width: 500px) {
   #hero-title-header #aboutTitle {
     padding: 0;
   }
   #hero-title-header img {
     max-height: 150px;
+  }
+}
+@media (min-width: 500px) {
+  #bottom-nav {
+    width: 300px;
+    margin: auto;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 900px) {
+  #hero-title-header img {
+    max-height: 200px;
   }
 }
