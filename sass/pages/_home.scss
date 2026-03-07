@@ -4,20 +4,21 @@
 #hero-section {
     display: flex;
     flex-direction: column;
-    width: 80vw;
+    width: 100w;
     align-items: center;
     margin: 20px auto 20px auto;
 }
 
 #hero-title-header {
     position: relative;
-    display: block;
+    display: flex;
+    width: 100vw;
     
     #hero-title {   
         position: absolute;
         top: 20%;
         left: 0;
-        width: 100vw;
+        width: 100%;
         background-color: rgb(20, 0, 0);
         padding: 15px 0;
         z-index: 1;
@@ -29,8 +30,8 @@
     }
     
     img {
-        min-width: 100vw;
-        object-fit: cover;
+        min-width: 100%;
+        object-fit: contain;
         max-height: 300px;
         object-position: bottom;
         display: block;
