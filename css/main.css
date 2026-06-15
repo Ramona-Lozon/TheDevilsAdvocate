@@ -493,3 +493,60 @@ nav:hover #logo:hover {
 .blog-button:hover a {
   color: black;
 }
+
+.blog-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-content {
+  width: 90vw;
+}
+
+.blog-link-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dynamic-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dynamic-text .img-box {
+  margin: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dynamic-text .img-box img {
+  display: block;
+  border-radius: 20px;
+}
+.dynamic-text .dynamic-box {
+  margin: 0;
+}
+.dynamic-text .dynamic-box .dynamic-content {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .dynamic-text {
+    flex-direction: column;
+  }
+  .dynamic-text .img-box img {
+    max-width: 100%;
+    display: block;
+    border-radius: 20px;
+  }
+  .dynamic-text .dynamic-box {
+    margin-top: 30px;
+  }
+  .dynamic-text .dynamic-box .dynamic-content {
+    text-align: center;
+  }
+}
