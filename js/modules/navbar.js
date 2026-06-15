@@ -3,6 +3,10 @@ export function navbar() {
   const menu = document.querySelector(".hamburger-dropdown");
   const header = document.querySelector(".header");
 
+  if (!hamburger || !menu || !header) {
+    console.warn('Navbar elements not found');
+    return;
+  }
 function closeMenu() {
     if (menu.classList.contains('open')) {
         menu.classList.remove('slide-out');
@@ -38,7 +42,7 @@ function closeMenu() {
         }, {once: true});
     }
 }
-    hamburger.addEventListener('click', toggleMenu, console.log("hamburger clicked"));
+    hamburger.addEventListener('click', toggleMenu);
 
 // let lastScroll = 0;
 

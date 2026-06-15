@@ -42,20 +42,11 @@ class database
     public function getConfig()
     {
         //web
-        // return [
-        //     'username' => 'thede519_',
-        //     'password' => ' ',
-        //     'host' => 'localhost',
-        //     'database' => 'thede519_',
-        //     'port' => '3306'
-        // ];
-
-        //local
         return [
-            'username' => 'root',
-            'password' => '',
+            'username' => 'thede519_zoe_mail',
+            'password' => 'luc1f3r666',
             'host' => 'localhost',
-            'database' => 'the_devils_advocate',
+            'database' => 'thede519_the_devils_advocate',
             'port' => '3306'
         ];
     }

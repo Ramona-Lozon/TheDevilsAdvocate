@@ -394,20 +394,21 @@ nav:hover #logo:hover {
 #hero-section {
   display: flex;
   flex-direction: column;
-  width: 80vw;
+  width: 100vw;
   align-items: center;
   margin: 20px auto 20px auto;
 }
 
 #hero-title-header {
   position: relative;
-  display: block;
+  display: flex;
+  width: 100vw;
 }
 #hero-title-header #hero-title {
   position: absolute;
   top: 20%;
   left: 0;
-  width: 100vw;
+  width: 100%;
   background-color: rgb(20, 0, 0);
   padding: 15px 0;
   z-index: 1;
@@ -417,7 +418,7 @@ nav:hover #logo:hover {
   padding-left: 10%;
 }
 #hero-title-header img {
-  min-width: 100vw;
+  min-width: 100%;
   object-fit: cover;
   max-height: 300px;
   object-position: bottom;
@@ -430,6 +431,13 @@ nav:hover #logo:hover {
   align-items: center;
   justify-content: center;
   width: 100%;
+}
+
+.info-section {
+  position: relative;
+  display: flex;
+  width: 90vw;
+  flex-direction: column;
 }
 
 @media (max-width: 500px) {
