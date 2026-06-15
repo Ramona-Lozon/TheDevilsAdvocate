@@ -17,7 +17,7 @@ main {
   min-width: 150px;
   color: darkred;
   text-decoration: none;
-  height: 50px;
+  min-height: 50px;
   display: flex;
   padding: 0px 10px 0px 10px;
   justify-content: center;
@@ -444,13 +444,15 @@ nav:hover #logo:hover {
   #bottom-nav {
     width: 100%;
     margin: 20px auto;
-    flex-direction: row;
-    justify-content: center;
+    flex-direction: column;
   }
 }
-@media (max-width: 900px) {
+@media (min-width: 900px) {
   #hero-title-header img {
     max-height: 200px;
+  }
+  #bottom-nav {
+    flex-direction: row;
   }
 }
 .blog-buttons {
@@ -464,10 +466,11 @@ nav:hover #logo:hover {
   width: fit-content;
   color: darkred;
   text-decoration: none;
-  height: auto;
+  min-height: 250px;
+  width: 80vw;
   display: flex;
   padding: 0px 10px 0px 10px;
-  justify-content: center;
+  justify-content: baseline;
   align-items: center;
   background-color: black;
   border-color: darkred;
@@ -500,21 +503,31 @@ nav:hover #logo:hover {
 }
 
 .image-preview {
-  background-image: url("../../images/avi-lewis.jpg");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover;
   width: 200px;
   height: 200px;
   border-radius: 20px;
   margin: 20px;
 }
 
+.no-image {
+  background-image: url("../../images/TDALogo.svg");
+  background-size: contain;
+}
+
+.acorn-post {
+  background-image: url("../../images/avi-lewis.jpg");
+  background-size: cover;
+}
+
 .blog-post-details {
   display: flex;
   flex-direction: column;
   align-items: baseline;
+  text-align: left;
   justify-content: center;
+  margin: 20px;
 }
 .blog-post-details h3 {
   margin: 0px;
@@ -550,6 +563,7 @@ nav:hover #logo:hover {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 90vw;
 }
 .dynamic-text .img-box {
   margin: 20px;
