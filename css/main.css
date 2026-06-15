@@ -33,6 +33,11 @@ main {
 .button a {
   color: darkred;
   text-decoration: none;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .button:hover {
@@ -48,6 +53,7 @@ main {
 
 footer {
   height: 100px;
+  width: 100%;
 }
 footer div {
   margin-left: 10vw;
@@ -424,24 +430,7 @@ nav:hover #logo:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-#bottom-nav h3 a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  background-color: rgba(0, 0, 0, 0);
-  color: darkred;
-  font-weight: bold;
-  padding: 10px;
-  border-radius: 15px;
-  border: solid 1px darkred;
-}
-#bottom-nav h3 a:hover {
-  background-color: darkred;
-  color: black;
-  border: solid 1px black;
+  width: 100%;
 }
 
 .info-section {
@@ -461,14 +450,145 @@ nav:hover #logo:hover {
 }
 @media (min-width: 500px) {
   #bottom-nav {
-    width: 300px;
-    margin: auto;
+    width: 100%;
+    margin: 20px auto;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
   }
 }
 @media (max-width: 900px) {
   #hero-title-header img {
     max-height: 200px;
+  }
+}
+.blog-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-button {
+  width: fit-content;
+  color: darkred;
+  text-decoration: none;
+  height: auto;
+  display: flex;
+  padding: 0px 10px 0px 10px;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  border-color: darkred;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 15px;
+  font-family: "Inclusive Sans", sans-serif;
+  margin: 5px;
+}
+.blog-button a {
+  color: darkred;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-button:hover {
+  background-color: darkred;
+  border-color: black;
+  border-style: solid;
+  color: black;
+  cursor: pointer;
+}
+
+.blog-button:hover .blog-post-details h3 {
+  color: black;
+}
+.blog-button:hover .blog-post-details p {
+  color: black;
+}
+
+.image-preview {
+  background-image: url("../../images/avi-lewis.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.blog-post-details {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  justify-content: center;
+}
+.blog-post-details h3 {
+  margin: 0px;
+}
+.blog-post-details p {
+  margin: 0px;
+}
+
+@media (min-width: 900px) {
+  .blog-button a {
+    flex-direction: row;
+  }
+}
+.blog-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-content {
+  width: 90vw;
+}
+
+.blog-link-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dynamic-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dynamic-text .img-box {
+  margin: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dynamic-text .img-box img {
+  display: block;
+  border-radius: 20px;
+}
+.dynamic-text .dynamic-box {
+  margin: 0;
+}
+.dynamic-text .dynamic-box .dynamic-content {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .dynamic-text {
+    flex-direction: column;
+  }
+  .dynamic-text .img-box img {
+    max-width: 100%;
+    display: block;
+    border-radius: 20px;
+  }
+  .dynamic-text .dynamic-box {
+    margin-top: 30px;
+  }
+  .dynamic-text .dynamic-box .dynamic-content {
+    text-align: center;
   }
 }

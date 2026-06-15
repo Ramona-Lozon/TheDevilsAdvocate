@@ -1,0 +1,86 @@
+@use '../base/baseStyles' as a;
+@use '../components/fonts' as f;
+
+
+.blog-buttons {
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center;
+}
+
+.blog-button {
+    width: fit-content;
+    color: a.$secondary-color;
+    text-decoration: none;
+    height: auto;
+    display: flex;
+
+    padding: 0px 10px 0px 10px;
+    justify-content: center;
+    align-items: center;
+    background-color: a.$primary-color;
+    border-color: a.$secondary-color;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 15px;
+    font-family: "Inclusive Sans", sans-serif;
+    margin: 5px;
+    a{
+        color: a.$secondary-color;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.blog-button:hover {
+    background-color: a.$secondary-color;
+    border-color: a.$primary-color;
+    border-style: solid;
+    color: a.$primary-color;
+    cursor: pointer;
+}
+
+.blog-button:hover .blog-post-details {
+    h3 {
+        color: black;
+    }
+    p {
+        color: black;
+    }
+}
+
+.image-preview {
+    background-image: url('../../images/avi-lewis.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.blog-post-details {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    justify-content: center;
+    h3 {
+        margin: 0px;
+    }
+    p {
+        margin: 0px;
+    }
+}
+
+@media (min-width: 900px) {
+
+    .blog-button {
+
+        a{
+        flex-direction: row;
+        }
+    }
+}
