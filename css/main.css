@@ -462,7 +462,6 @@ nav:hover #logo:hover {
 
 .blog-button {
   width: fit-content;
-  min-width: 150px;
   color: darkred;
   text-decoration: none;
   height: auto;
@@ -481,6 +480,8 @@ nav:hover #logo:hover {
 .blog-button a {
   color: darkred;
   text-decoration: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .blog-button:hover {
@@ -490,10 +491,43 @@ nav:hover #logo:hover {
   color: black;
   cursor: pointer;
 }
-.blog-button:hover a {
+
+.blog-button:hover .blog-post-details h3 {
+  color: black;
+}
+.blog-button:hover .blog-post-details p {
   color: black;
 }
 
+.image-preview {
+  background-image: url("../../images/avi-lewis.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.blog-post-details {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  justify-content: center;
+}
+.blog-post-details h3 {
+  margin: 0px;
+}
+.blog-post-details p {
+  margin: 0px;
+}
+
+@media (min-width: 900px) {
+  .blog-button a {
+    flex-direction: row;
+  }
+}
 .blog-content-box {
   display: flex;
   flex-direction: column;
