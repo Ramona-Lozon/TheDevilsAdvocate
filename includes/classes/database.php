@@ -41,14 +41,24 @@ class database
 
     public function getConfig()
     {
-        //web
+
+        //local
         return [
-            'username' => 'thede519_zoe_mail',
-            'password' => 'luc1f3r666',
+            'username' => 'root',
+            'password' => '',
             'host' => 'localhost',
             'database' => 'thede519_the_devils_advocate',
             'port' => '3306'
         ];
+
+        //web
+        // return [
+        //     'username' => 'thede519_zoe_mail',
+        //     'password' => 'luc1f3r666',
+        //     'host' => 'localhost',
+        //     'database' => 'thede519_the_devils_advocate',
+        //     'port' => '3306'
+        // ];
     }
 
     public function getDsn()

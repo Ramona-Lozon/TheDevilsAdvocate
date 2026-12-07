@@ -9,10 +9,11 @@ body {
 }
 
 main {
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .button {
+  width: -moz-fit-content;
   width: fit-content;
   min-width: 150px;
   color: darkred;
@@ -33,6 +34,11 @@ main {
 .button a {
   color: darkred;
   text-decoration: none;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .button:hover {
@@ -48,6 +54,7 @@ main {
 
 footer {
   height: 100px;
+  width: 100%;
 }
 footer div {
   margin-left: 10vw;
@@ -63,7 +70,8 @@ footer nav {
 
 @font-face {
   font-family: "mazius";
-  src: url("../../fonts/mazius-display-main/fonts/MaziusDisplay-Regular.woff") format("woff");
+  src: url("/fonts/mazius/MaziusDisplay-Regular.woff2") format("woff2"), url("/fonts/mazius/MaziusDisplay-Regular.woff") format("woff");
+  font-display: swap;
 }
 .title-font {
   color: darkred;
@@ -102,7 +110,7 @@ nav {
   width: 50px;
   height: 50px;
   margin-left: 10px;
-  background-image: url("../images/TDALogo.svg");
+  background-image: url("/images/TDALogo.svg");
   background-repeat: no-repeat;
 }
 
@@ -411,12 +419,18 @@ nav:hover #logo:hover {
   margin: 0;
   padding-left: 10%;
 }
-#hero-title-header img {
-  min-width: 100%;
-  object-fit: cover;
-  max-height: 300px;
-  object-position: bottom;
+#hero-title-header picture {
   display: block;
+  width: 100%;
+}
+#hero-title-header picture img {
+  display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
+  max-height: 300px;
+  min-width: 100%;
+  -o-object-position: center;
+     object-position: center;
 }
 
 #bottom-nav {
@@ -445,9 +459,9 @@ nav:hover #logo:hover {
 @media (min-width: 500px) {
   #bottom-nav {
     width: 100%;
-    margin: auto;
+    margin: 20px auto;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
   }
 }
 @media (max-width: 900px) {
@@ -455,3 +469,138 @@ nav:hover #logo:hover {
     max-height: 200px;
   }
 }
+.blog-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-button {
+  width: -moz-fit-content;
+  width: fit-content;
+  color: darkred;
+  text-decoration: none;
+  height: auto;
+  display: flex;
+  padding: 0px 10px 0px 10px;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  border-color: darkred;
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 15px;
+  font-family: "Inclusive Sans", sans-serif;
+  margin: 5px;
+}
+.blog-button a {
+  color: darkred;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-button:hover {
+  background-color: darkred;
+  border-color: black;
+  border-style: solid;
+  color: black;
+  cursor: pointer;
+}
+
+.blog-button:hover .blog-post-details h3 {
+  color: black;
+}
+.blog-button:hover .blog-post-details p {
+  color: black;
+}
+
+.image-preview {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  margin: 20px;
+}
+
+.blog-post-details {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  justify-content: center;
+}
+.blog-post-details h3 {
+  margin: 0px;
+}
+.blog-post-details p {
+  margin: 0px;
+}
+
+@media (min-width: 900px) {
+  .blog-button a {
+    flex-direction: row;
+  }
+}
+.blog-content-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-content {
+  width: 90vw;
+}
+
+.blog-link-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dynamic-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dynamic-text .img-box {
+  margin: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dynamic-text .img-box img {
+  display: block;
+  border-radius: 20px;
+}
+.dynamic-text .dynamic-box {
+  margin: 0;
+}
+.dynamic-text .dynamic-box .dynamic-content {
+  margin: 0;
+}
+
+.dynamic-text.image-left {
+  flex-direction: row-reverse;
+}
+
+@media (max-width: 900px) {
+  .dynamic-text {
+    flex-direction: column;
+  }
+  .dynamic-text .img-box img {
+    max-width: 100%;
+    display: block;
+    border-radius: 20px;
+  }
+  .dynamic-text .dynamic-box {
+    margin-top: 30px;
+  }
+  .dynamic-text .dynamic-box .dynamic-content {
+    text-align: center;
+  }
+}/*# sourceMappingURL=main.css.map */

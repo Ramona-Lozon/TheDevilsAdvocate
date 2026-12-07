@@ -1,0 +1,163 @@
+@use '../base/baseStyles' as a;
+@use 'fonts' as f;
+
+
+.header {
+    position: sticky;
+    top: 0px;
+    z-index: 100;
+    margin: 0;
+    width: 100vw;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+#logo {
+    opacity: 0.3;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    margin-left: 10px;
+    background-image: url("/images/TDALogo.svg");
+    background-repeat: no-repeat;
+}
+
+#tda-title {
+    margin-right: auto;
+    opacity: 0.3;
+}
+
+.m-l-nav-item {
+        display: none;
+}
+
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0.3;
+    width: 30px;
+    height: 20px;
+    margin: 0 20px 0 auto;
+    position: relative;
+    cursor: pointer;
+        span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: a.$secondary-color;
+            border-radius: 2px;
+        }
+     }
+
+nav:hover {
+    background: rgba(0, 0, 0, 1);
+    .hamburger {opacity: 100%;}
+    .hamburger:hover {animation: neonFlicker 1.5s infinite alternate;}
+    .m-l-nav-item {opacity: 100;}
+    .m-l-nav-item:hover {animation: neonFlicker 1.5s infinite alternate;}
+    #tda-title {opacity: 100;}
+    #tda-title:hover {animation: neonFlicker 1.5s infinite alternate;}
+    #logo {opacity: 100;}
+    #logo:hover {animation: neonFlickerObject 1.5s infinite alternate;}
+    }
+
+    @keyframes neonFlicker {
+        0%, 100% {text-shadow: 0 0 30px red;}
+        50% {text-shadow: 0 0 45px red;}}
+
+        @keyframes neonFlickerObject {
+
+        0%, 100% {filter: drop-shadow(0 0 20px red);}
+        50% {filter: drop-shadow(0 0 25px red);}
+        }
+
+.hamburger-dropdown {
+    z-index: 100;
+    display: none;
+    position: absolute;
+    background-color: black;
+    padding: 1px;
+    top: 80px;
+    right: -100%;
+    width: 200px;
+    list-style: none;
+    li {
+        A {
+        display: flex;
+        text-decoration: none;
+        color: a.$secondary-color;
+        margin: 0px 20px 0px 20px;
+        font-family: f.$primary-font;
+        font-size: 40px;
+        padding: 10px;
+        }
+        a:hover {animation: neonFlickerObject 1.5s infinite alternate;}
+}}
+
+.slide-out {
+    animation: slide-out 0.25s forwards;
+}
+
+.slide-back {
+    animation: slide-back 0.25s forwards;
+}
+
+@keyframes slide-out {
+    0% {right:-100%;}
+    100% {right: 0%}
+}
+
+@keyframes slide-back {
+    0% {right: 0%;}
+    100% {right: -100%}
+}
+
+.open {
+    display: block;
+}
+
+.header:has(.hamburger-dropdown.open) {
+  background-color: rgba(0, 0, 0, 1);
+}
+
+  .hamburger.X span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 10px;
+    position:absolute;
+  }
+  
+  .hamburger.X span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger.X span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 10px;
+    position: absolute;
+  }
+
+@media (min-width: 768px) {
+
+    .hamburger {
+        display: none;
+    }
+   
+    .hamburger-dropdown {
+        display: none;
+    }
+    .m-l-nav-item {
+        display: flex;
+        text-decoration: none;
+        color: a.$secondary-color;
+        opacity: 0.4;
+        margin: 0px 20px 0px 20px;
+        font-family: f.$primary-font;
+        font-size: 40px;
+}
+}

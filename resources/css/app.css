@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        Instrument Sans, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    /* the site's title font (Adobe Fonts kit, loaded in app.blade.php); use with `font-display` */
+    --font-display: 'capellina-caps', serif;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+            'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+            'Noto Color Emoji';
+    }
+}
+
+/*
+  The Devil's Advocate theme, matching the public site: near-black red background,
+  black panels and dark red accents (see resources/sass/base/_baseStyles.scss).
+  The CMS is dark-only, so light and dark mode use the same colours.
+
+  Body text is a pale rose rather than the site's dark red: dark red on black is fine
+  for big headings, but too low-contrast for reading forms and messages all day.
+*/
+:root,
+.dark {
+    --background: #140000;          /* rgb(20, 0, 0), same as the site's body */
+    --foreground: #ead7d7;
+    --card: #000000;                /* black panels, like the site's buttons and form boxes */
+    --card-foreground: #ead7d7;
+    --popover: #000000;
+    --popover-foreground: #ead7d7;
+    --primary: #8b0000;             /* darkred, the site's $secondary-color */
+    --primary-foreground: #fbeaea;
+    --secondary: #2a0505;
+    --secondary-foreground: #ead7d7;
+    --muted: #220404;
+    --muted-foreground: #b88a8a;
+    --accent: #3a0808;              /* hover background for menu items */
+    --accent-foreground: #fbeaea;
+    --destructive: #dc2626;
+    --destructive-foreground: #fbeaea;
+    --border: #4d0b0b;
+    --input: #8b0000;               /* form fields get the site's darkred outline */
+    --ring: #c62828;
+    --chart-1: #8b0000;
+    --chart-2: #c62828;
+    --chart-3: #e57373;
+    --chart-4: #b11f24;
+    --chart-5: #ead7d7;
+    --radius: 0.75rem;              /* the site uses rounded 15px buttons */
+
+    --sidebar-background: #000000;
+    --sidebar-foreground: #d9bcbc;
+    --sidebar-primary: #8b0000;
+    --sidebar-primary-foreground: #fbeaea;
+    --sidebar-accent: #2a0505;
+    --sidebar-accent-foreground: #fbeaea;
+    --sidebar-border: #3a0808;
+    --sidebar-ring: #c62828;
+    --sidebar: #000000;
+
+    /* headings: a brighter red than darkred so they stay readable on black */
+    --heading: #c62828;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Page and card headings use the site's title font, like .title-font on the public site */
+@layer base {
+    h1,
+    h2,
+    [data-slot='card-title'],
+    [data-slot='dialog-title'],
+    [data-slot='sheet-title'] {
+        font-family: var(--font-display);
+        color: var(--heading);
+        letter-spacing: 0.02em;
+    }
+}
