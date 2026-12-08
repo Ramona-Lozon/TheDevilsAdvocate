@@ -102,31 +102,31 @@
 */
 :root,
 .dark {
-    --background: #140000;          /* rgb(20, 0, 0), same as the site's body */
+    --background: #140000; /* rgb(20, 0, 0), same as the site's body */
     --foreground: #ead7d7;
-    --card: #000000;                /* black panels, like the site's buttons and form boxes */
+    --card: #000000; /* black panels, like the site's buttons and form boxes */
     --card-foreground: #ead7d7;
     --popover: #000000;
     --popover-foreground: #ead7d7;
-    --primary: #8b0000;             /* darkred, the site's $secondary-color */
+    --primary: #8b0000; /* darkred, the site's $secondary-color */
     --primary-foreground: #fbeaea;
     --secondary: #2a0505;
     --secondary-foreground: #ead7d7;
     --muted: #220404;
     --muted-foreground: #b88a8a;
-    --accent: #3a0808;              /* hover background for menu items */
+    --accent: #3a0808; /* hover background for menu items */
     --accent-foreground: #fbeaea;
     --destructive: #dc2626;
     --destructive-foreground: #fbeaea;
     --border: #4d0b0b;
-    --input: #8b0000;               /* form fields get the site's darkred outline */
+    --input: #8b0000; /* form fields get the site's darkred outline */
     --ring: #c62828;
     --chart-1: #8b0000;
     --chart-2: #c62828;
     --chart-3: #e57373;
     --chart-4: #b11f24;
     --chart-5: #ead7d7;
-    --radius: 0.75rem;              /* the site uses rounded 15px buttons */
+    --radius: 0.75rem; /* the site uses rounded 15px buttons */
 
     --sidebar-background: #000000;
     --sidebar-foreground: #d9bcbc;

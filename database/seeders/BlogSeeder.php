@@ -23,11 +23,11 @@ class BlogSeeder extends Seeder
         // ---------------------------------------------------------------
 
         $hello = Blog::create([
-            'title'         => 'Hello London',
-            'slug'          => 'hello-london',
-            'excerpt'       => 'Welcome to my blog! Here I will be talking about business updates, new ventures, and fun things ahead.',
+            'title' => 'Hello London',
+            'slug' => 'hello-london',
+            'excerpt' => 'Welcome to my blog! Here I will be talking about business updates, new ventures, and fun things ahead.',
             'hero_media_id' => $media['tda-logo'],
-            'published_at'  => '2026-02-01', // TODO: replace with the real posting date
+            'published_at' => '2026-02-01', // TODO: replace with the real posting date
         ]);
 
         // One section per paragraph, no section images
@@ -54,7 +54,7 @@ class BlogSeeder extends Seeder
         foreach ($paragraphs as $index => $paragraph) {
             $hello->sections()->create([
                 'position' => $index + 1,
-                'content'  => $paragraph,
+                'content' => $paragraph,
             ]);
         }
 
@@ -63,11 +63,11 @@ class BlogSeeder extends Seeder
         // ---------------------------------------------------------------
 
         $acorn = Blog::create([
-            'title'         => 'ACORN National Convention and Spring Wrap up',
-            'slug'          => 'acorn-national-convention-and-spring-wrap-up',
-            'excerpt'       => 'From June 6th to 8th, I attended the ACORN National Convention in Ottawa to broaden my knowledge and experience fighting predatory Landlords and legislation.',
+            'title' => 'ACORN National Convention and Spring Wrap up',
+            'slug' => 'acorn-national-convention-and-spring-wrap-up',
+            'excerpt' => 'From June 6th to 8th, I attended the ACORN National Convention in Ottawa to broaden my knowledge and experience fighting predatory Landlords and legislation.',
             'hero_media_id' => $media['avi-lewis'],
-            'published_at'  => '2026-06-15',
+            'published_at' => '2026-06-15',
         ]);
 
         $sections = [
@@ -85,7 +85,7 @@ class BlogSeeder extends Seeder
                 'content' => <<<'TEXT'
                 The trip started off slow, with many of us exhausted from the long commute, but quickly the energy and excitement around our shared goals took over. By the morning of the second day, moods were running high, and everyone was raring to get out and start talking to the people of Ottawa. That evening we had our Convention Gala, where Avi Lewis, the leader of the New Democrat Party of Canada, and Aaron Vansintjan, The Founder of Uneven Earth and Policy Researcher at Foodsecure Canada spoke. Aaron's ambitious plans for a food secure nation and call for action was impressive. Avi spoke to the similarities between the NDP and ACORN’s mission statement, his predecessor Jagmeet Singh, and his revised platform for the party, one that has me excited for the NDP for the first time since Jack Layton was in office.
                 TEXT,
-                'media_id'       => $media['avi-lewis'],
+                'media_id' => $media['avi-lewis'],
                 'image_position' => 'right',
             ],
             [
@@ -97,14 +97,14 @@ class BlogSeeder extends Seeder
                 'content' => <<<'TEXT'
                 The final day was the day of that action. Rising early, we were treated to a hearty breakfast before making our way to Downtown Ottawa. Starting from the University of Ottawa, we marched, picket signs in hand, chanting our mission statement to all those who would listen. The sheer number of us was impressive, 300+ strong, all clad in the signature ACORN red. We took every opportunity to speak with passersby about why we were there, what we stood for. There were a few that actively attempted to put us down, but many more in support.
                 TEXT,
-                'media_id'       => $media['protest'],
+                'media_id' => $media['protest'],
                 'image_position' => 'top',
             ],
             [
                 'content' => <<<'TEXT'
                 We occupied the Federal Housing Department office, demanding a meeting with Housing Minister Gregor Robertson following months of unanswered emails, calls and letters requesting the consultations and meetings regarding the National Housing Strategy’s renewal be public access. Rather than hear us, we were threatened with arrest and expelled without agreeing to our terms. Every year, ~46,000 affordable housing units are lost, leaving Canada having roughly 3.5% of its housing affordably priced– shockingly low compared to the average 6.9% average in the OECD, an intergovernmental organization of 38 developed countries.
                 TEXT,
-                'media_id'       => $media['occupation'],
+                'media_id' => $media['occupation'],
                 'image_position' => 'left',
             ],
             [

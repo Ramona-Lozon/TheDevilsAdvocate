@@ -1,1 +1,2 @@
-import{t as e}from"./navbar-X7hahzLz.js";e();
+import { t as e } from './navbar-X7hahzLz.js';
+e();

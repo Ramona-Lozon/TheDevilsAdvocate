@@ -1,18 +1,19 @@
 @use '../base/baseStyles' as a;
 
 @font-face {
-  font-family: 'mazius';
-  src: url('/fonts/mazius/MaziusDisplay-Regular.woff2') format('woff2'),
-       url('/fonts/mazius/MaziusDisplay-Regular.woff') format('woff');
-  font-display: swap;
+    font-family: 'mazius';
+    src:
+        url('/fonts/mazius/MaziusDisplay-Regular.woff2') format('woff2'),
+        url('/fonts/mazius/MaziusDisplay-Regular.woff') format('woff');
+    font-display: swap;
 }
 
-$primary-font: "capellina-caps", serif;
-$secondary-font:"mazius";
+$primary-font: 'capellina-caps', serif;
+$secondary-font: 'mazius';
 
 .title-font {
     color: a.$text-color;
-    font-family: "capellina-caps", serif;
+    font-family: 'capellina-caps', serif;
     font-size: 1.875rem;
 }
 
@@ -22,7 +23,7 @@ $secondary-font:"mazius";
 
 .paragraph-text {
     color: a.$text-color;
-    font-family: "mazius", serif;
+    font-family: 'mazius', serif;
     font-size: 1.5625rem;
 }
 

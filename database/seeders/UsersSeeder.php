@@ -16,7 +16,7 @@ class UsersSeeder extends Seeder
      */
     public function run(): void
     {
-        $email    = env('ADMIN_EMAIL');
+        $email = env('ADMIN_EMAIL');
         $password = env('ADMIN_PASSWORD');
 
         // Stop with a clear message instead of creating a broken account
@@ -25,8 +25,8 @@ class UsersSeeder extends Seeder
         }
 
         $user = User::create([
-            'name'     => 'Zoe Beecham',
-            'email'    => $email,
+            'name' => 'Zoe Beecham',
+            'email' => $email,
             'password' => $password, // hashed automatically by the User model's 'hashed' cast
         ]);
 

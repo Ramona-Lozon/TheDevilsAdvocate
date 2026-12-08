@@ -33,7 +33,11 @@ defineOptions({
                 <div>
                     <p class="font-medium">{{ blog.title }}</p>
                     <p class="text-sm text-muted-foreground">
-                        {{ blog.published_at ? `Published ${blog.published_at.slice(0, 10)}` : 'Draft' }}
+                        {{
+                            blog.published_at
+                                ? `Published ${blog.published_at.slice(0, 10)}`
+                                : 'Draft'
+                        }}
                     </p>
                 </div>
                 <Link :href="`/admin/blogs/${blog.id}/edit`" class="underline">

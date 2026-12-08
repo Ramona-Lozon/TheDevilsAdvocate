@@ -11,8 +11,9 @@ const name = usePage().props.name;
         <AppLogoIcon class="size-7" />
     </div>
     <div class="ml-1 grid flex-1 text-left">
-        <span class="truncate font-display text-lg leading-tight text-[var(--heading)]">{{
-            name
-        }}</span>
+        <span
+            class="truncate font-display text-lg leading-tight text-[var(--heading)]"
+            >{{ name }}</span
+        >
     </div>
 </template>

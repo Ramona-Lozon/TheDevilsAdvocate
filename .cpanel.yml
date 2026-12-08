@@ -12,57 +12,57 @@
 # The database is only rebuilt on the very first deploy (see the Database step); after that,
 # deploys only add new migrations and never wipe existing data.
 deployment:
-  tasks:
-    # ---- Paths. Change these if the account, repo folder or web root are different. ----
-    - export APP_PATH=/home/thede519/repositories/TheDevilsAdvocate
-    - export DEPLOY_PATH=/home/thede519/public_html
-    - export PHP=/usr/local/bin/php
-    - export COMPOSER_PHAR=/home/thede519/composer.phar
-    - export COMPOSER_HOME=/home/thede519/.composer
-    - export COMPOSER_MEMORY_LIMIT=-1
+    tasks:
+        # ---- Paths. Change these if the account, repo folder or web root are different. ----
+        - export APP_PATH=/home/thede519/repositories/TheDevilsAdvocate
+        - export DEPLOY_PATH=/home/thede519/public_html
+        - export PHP=/usr/local/bin/php
+        - export COMPOSER_PHAR=/home/thede519/composer.phar
+        - export COMPOSER_HOME=/home/thede519/.composer
+        - export COMPOSER_MEMORY_LIMIT=-1
 
-    # Stop at the first command that fails, so a broken step never leaves a half-updated site.
-    - set -e
+        # Stop at the first command that fails, so a broken step never leaves a half-updated site.
+        - set -e
 
-    # ---- Safety checks: stop before changing anything if the setup is incomplete. ----
-    - $PHP -v
-    - $PHP -r 'version_compare(PHP_VERSION, "8.3.0", "<") && exit(1);' || { echo "STOP - this site needs PHP 8.3 or newer. Change PHP in cPanel MultiPHP Manager or the PHP path above."; exit 1; }
-    - test -f $COMPOSER_PHAR || { echo "STOP - composer.phar not found at $COMPOSER_PHAR"; exit 1; }
-    - test -f $APP_PATH/.env || { echo "STOP - $APP_PATH/.env is missing. Create it in File Manager first."; exit 1; }
-    - test -f $APP_PATH/public/build/manifest.json || { echo "STOP - public/build is missing. Run npm run build on your computer, commit public/build and push."; exit 1; }
+        # ---- Safety checks: stop before changing anything if the setup is incomplete. ----
+        - $PHP -v
+        - $PHP -r 'version_compare(PHP_VERSION, "8.3.0", "<") && exit(1);' || { echo "STOP - this site needs PHP 8.3 or newer. Change PHP in cPanel MultiPHP Manager or the PHP path above."; exit 1; }
+        - test -f $COMPOSER_PHAR || { echo "STOP - composer.phar not found at $COMPOSER_PHAR"; exit 1; }
+        - test -f $APP_PATH/.env || { echo "STOP - $APP_PATH/.env is missing. Create it in File Manager first."; exit 1; }
+        - test -f $APP_PATH/public/build/manifest.json || { echo "STOP - public/build is missing. Run npm run build on your computer, commit public/build and push."; exit 1; }
 
-    # ---- PHP packages. vendor/ is git-ignored, so this doesn't dirty the working tree. ----
-    - $PHP $COMPOSER_PHAR install --no-dev --optimize-autoloader --no-interaction --working-dir=$APP_PATH 2>&1
-    - chmod -R ug+rwX $APP_PATH/storage $APP_PATH/bootstrap/cache
+        # ---- PHP packages. vendor/ is git-ignored, so this doesn't dirty the working tree. ----
+        - $PHP $COMPOSER_PHAR install --no-dev --optimize-autoloader --no-interaction --working-dir=$APP_PATH 2>&1
+        - chmod -R ug+rwX $APP_PATH/storage $APP_PATH/bootstrap/cache
 
-    # ---- Clear old cached settings so the current .env and code are used. ----
-    - $PHP $APP_PATH/artisan optimize:clear 2>&1
+        # ---- Clear old cached settings so the current .env and code are used. ----
+        - $PHP $APP_PATH/artisan optimize:clear 2>&1
 
-    # ---- Database ----
-    # "migrate:status" only succeeds once Laravel has set up this database (it needs Laravel's
-    # own "migrations" table). So:
-    #   - FIRST deploy (the old site's database, no "migrations" table): migrate:fresh --seed
-    #     drops the old site's tables, builds the new ones and adds Zoe's account and first posts.
-    #     Export a backup of the old database in phpMyAdmin before deploying!
-    #   - EVERY deploy after that: plain "migrate", which only adds new tables/columns and
-    #     keeps Zoe's posts and messages.
-    # Checking the database itself (not a marker file) means re-cloning the repo in cPanel can
-    # never trigger a wipe of the live site.
-    - if $PHP $APP_PATH/artisan migrate:status > /dev/null 2>&1; then echo "Existing Laravel database, running new migrations only"; $PHP $APP_PATH/artisan migrate --force 2>&1; else echo "No Laravel tables yet, first install, building the database"; $PHP $APP_PATH/artisan migrate:fresh --seed --force 2>&1; fi
+        # ---- Database ----
+        # "migrate:status" only succeeds once Laravel has set up this database (it needs Laravel's
+        # own "migrations" table). So:
+        #   - FIRST deploy (the old site's database, no "migrations" table): migrate:fresh --seed
+        #     drops the old site's tables, builds the new ones and adds Zoe's account and first posts.
+        #     Export a backup of the old database in phpMyAdmin before deploying!
+        #   - EVERY deploy after that: plain "migrate", which only adds new tables/columns and
+        #     keeps Zoe's posts and messages.
+        # Checking the database itself (not a marker file) means re-cloning the repo in cPanel can
+        # never trigger a wipe of the live site.
+        - if $PHP $APP_PATH/artisan migrate:status > /dev/null 2>&1; then echo "Existing Laravel database, running new migrations only"; $PHP $APP_PATH/artisan migrate --force 2>&1; else echo "No Laravel tables yet, first install, building the database"; $PHP $APP_PATH/artisan migrate:fresh --seed --force 2>&1; fi
 
-    # ---- Cache config, routes and views for speed (also locks in the .env values). ----
-    - $PHP $APP_PATH/artisan optimize 2>&1
+        # ---- Cache config, routes and views for speed (also locks in the .env values). ----
+        - $PHP $APP_PATH/artisan optimize 2>&1
 
-    # ---- Copy public files into the web root. ----
-    # Images, fonts, favicon, robots.txt (everything except index.php, .htaccess and build, handled below).
-    - cd $APP_PATH/public && find . -mindepth 1 -maxdepth 1 ! -name index.php ! -name .htaccess ! -name build -exec cp -R {} $DEPLOY_PATH/ \;
-    # Built CSS/JS: copied fresh each time (swapped in at the end, so old builds don't pile up).
-    - rm -rf $DEPLOY_PATH/build.new && cp -R $APP_PATH/public/build $DEPLOY_PATH/build.new
-    - rm -rf $DEPLOY_PATH/build && mv $DEPLOY_PATH/build.new $DEPLOY_PATH/build
-    # index.php: same file, but pointing at the app in APP_PATH instead of the folder above it.
-    - sed "s|__DIR__.'/../|'$APP_PATH/|g" $APP_PATH/public/index.php > $DEPLOY_PATH/index.php
-    # .htaccess: add Laravel's rules once, keeping any lines cPanel added (e.g. the PHP version).
-    - grep -qF "RewriteRule ^ index.php" $DEPLOY_PATH/.htaccess 2>/dev/null || cat $APP_PATH/public/.htaccess >> $DEPLOY_PATH/.htaccess
+        # ---- Copy public files into the web root. ----
+        # Images, fonts, favicon, robots.txt (everything except index.php, .htaccess and build, handled below).
+        - cd $APP_PATH/public && find . -mindepth 1 -maxdepth 1 ! -name index.php ! -name .htaccess ! -name build -exec cp -R {} $DEPLOY_PATH/ \;
+        # Built CSS/JS: copied fresh each time (swapped in at the end, so old builds don't pile up).
+        - rm -rf $DEPLOY_PATH/build.new && cp -R $APP_PATH/public/build $DEPLOY_PATH/build.new
+        - rm -rf $DEPLOY_PATH/build && mv $DEPLOY_PATH/build.new $DEPLOY_PATH/build
+        # index.php: same file, but pointing at the app in APP_PATH instead of the folder above it.
+        - sed "s|__DIR__.'/../|'$APP_PATH/|g" $APP_PATH/public/index.php > $DEPLOY_PATH/index.php
+        # .htaccess: add Laravel's rules once, keeping any lines cPanel added (e.g. the PHP version).
+        - grep -qF "RewriteRule ^ index.php" $DEPLOY_PATH/.htaccess 2>/dev/null || cat $APP_PATH/public/.htaccess >> $DEPLOY_PATH/.htaccess
 
-    - echo "Deploy finished."
-    - tail -n 20 $APP_PATH/storage/logs/laravel.log 2>/dev/null || true
+        - echo "Deploy finished."
+        - tail -n 20 $APP_PATH/storage/logs/laravel.log 2>/dev/null || true

@@ -1,18 +1,18 @@
 $primary-color: black;
-$secondary-color: darkred;   // borders and button backgrounds
+$secondary-color: darkred; // borders and button backgrounds
 
 // Text colours. darkred text on the dark background is only 2:1 contrast; text needs
 // at least 4.5:1 to be readable (WCAG AA), so text uses a brighter red.
-$text-color: #e53935;        // 4.8:1 on the page background
-$on-red-text: #fbeaea;       // text on darkred backgrounds (hover states), 8.6:1
-$focus-color: #ff8a80;       // keyboard focus outline
+$text-color: #e53935; // 4.8:1 on the page background
+$on-red-text: #fbeaea; // text on darkred backgrounds (hover states), 8.6:1
+$focus-color: #ff8a80; // keyboard focus outline
 
-html, body {
-  margin: 0;
-  padding: 0;
-scroll-behavior: smooth;
+html,
+body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
 }
-
 
 body {
     background-color: rgb(20, 0, 0);
@@ -40,7 +40,7 @@ main {
     border-style: solid;
     border-width: 2px;
     border-radius: 15px;
-    font-family: "Inclusive Sans", sans-serif;
+    font-family: 'Inclusive Sans', sans-serif;
     margin: 0.3125rem;
 }
 

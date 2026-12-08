@@ -1,7 +1,6 @@
 @use '../base/baseStyles' as a;
 @use 'fonts' as f;
 
-
 .header {
     position: sticky;
     top: 0;
@@ -24,7 +23,7 @@
     width: 3.125rem;
     height: 3.125rem;
     margin-left: 0.625rem;
-    background-image: url("/images/TDALogo.svg");
+    background-image: url('/images/TDALogo.svg');
     background-repeat: no-repeat;
     background-size: contain;
 }
@@ -41,7 +40,7 @@
 }
 
 .m-l-nav-item {
-        display: none;
+    display: none;
 }
 
 .hamburger {
@@ -57,35 +56,59 @@
     margin: 0 1.25rem 0 auto;
     position: relative;
     cursor: pointer;
-        span {
-            display: block;
-            width: 100%;
-            height: 2px;
-            background-color: a.$text-color;
-            border-radius: 2px;
-        }
-     }
+    span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: a.$text-color;
+        border-radius: 2px;
+    }
+}
 
 // :focus-within gives keyboard users the same effect as hovering with a mouse
 .header nav:hover,
 .header nav:focus-within {
     background: rgba(0, 0, 0, 1);
-    .hamburger:hover, .hamburger:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
-    .m-l-nav-item:hover, .m-l-nav-item:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
-    #tda-title:hover, #tda-title:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
-    #logo {opacity: 100;}
-    #logo:hover, #logo:focus-visible {animation: neonFlickerObject 1.5s infinite alternate;}
+    .hamburger:hover,
+    .hamburger:focus-visible {
+        animation: neonFlicker 1.5s infinite alternate;
     }
+    .m-l-nav-item:hover,
+    .m-l-nav-item:focus-visible {
+        animation: neonFlicker 1.5s infinite alternate;
+    }
+    #tda-title:hover,
+    #tda-title:focus-visible {
+        animation: neonFlicker 1.5s infinite alternate;
+    }
+    #logo {
+        opacity: 100;
+    }
+    #logo:hover,
+    #logo:focus-visible {
+        animation: neonFlickerObject 1.5s infinite alternate;
+    }
+}
 
-    @keyframes neonFlicker {
-        0%, 100% {text-shadow: 0 0 30px red;}
-        50% {text-shadow: 0 0 45px red;}}
+@keyframes neonFlicker {
+    0%,
+    100% {
+        text-shadow: 0 0 30px red;
+    }
+    50% {
+        text-shadow: 0 0 45px red;
+    }
+}
 
-        @keyframes neonFlickerObject {
-
-        0%, 100% {filter: drop-shadow(0 0 20px red);}
-        50% {filter: drop-shadow(0 0 25px red);}
-        }
+@keyframes neonFlickerObject {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px red);
+    }
+    50% {
+        filter: drop-shadow(0 0 25px red);
+    }
+}
 
 .hamburger-dropdown {
     z-index: 100;
@@ -99,16 +122,20 @@
     list-style: none;
     li {
         A {
-        display: flex;
-        text-decoration: none;
-        color: a.$text-color;
-        margin: 0 1.25rem 0 1.25rem;
-        font-family: f.$primary-font;
-        font-size: 2.5rem;
-        padding: 0.625rem;
+            display: flex;
+            text-decoration: none;
+            color: a.$text-color;
+            margin: 0 1.25rem 0 1.25rem;
+            font-family: f.$primary-font;
+            font-size: 2.5rem;
+            padding: 0.625rem;
         }
-        a:hover, a:focus-visible {animation: neonFlickerObject 1.5s infinite alternate;}
-}}
+        a:hover,
+        a:focus-visible {
+            animation: neonFlickerObject 1.5s infinite alternate;
+        }
+    }
+}
 
 .slide-out {
     animation: slide-out 0.25s forwards;
@@ -119,13 +146,21 @@
 }
 
 @keyframes slide-out {
-    0% {right:-100%;}
-    100% {right: 0%}
+    0% {
+        right: -100%;
+    }
+    100% {
+        right: 0%;
+    }
 }
 
 @keyframes slide-back {
-    0% {right: 0%;}
-    100% {right: -100%}
+    0% {
+        right: 0%;
+    }
+    100% {
+        right: -100%;
+    }
 }
 
 .open {
@@ -133,31 +168,30 @@
 }
 
 .header:has(.hamburger-dropdown.open) {
-  background-color: rgba(0, 0, 0, 1);
+    background-color: rgba(0, 0, 0, 1);
 }
 
-  .hamburger.X span:nth-child(1) {
+.hamburger.X span:nth-child(1) {
     transform: rotate(45deg);
     top: 0.625rem;
-    position:absolute;
-  }
-  
-  .hamburger.X span:nth-child(2) {
+    position: absolute;
+}
+
+.hamburger.X span:nth-child(2) {
     opacity: 0;
-  }
-  
-  .hamburger.X span:nth-child(3) {
+}
+
+.hamburger.X span:nth-child(3) {
     transform: rotate(-45deg);
     top: 0.625rem;
     position: absolute;
-  }
+}
 
 @media (min-width: 48em) {
-
     .hamburger {
         display: none;
     }
-   
+
     .hamburger-dropdown {
         display: none;
     }
@@ -168,5 +202,5 @@
         margin: 0 1.25rem 0 1.25rem;
         font-family: f.$primary-font;
         font-size: 2.5rem;
-}
+    }
 }

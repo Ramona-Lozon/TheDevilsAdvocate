@@ -22,9 +22,13 @@ export function navbar() {
         // move keyboard focus to the first link so the menu can be used right away
         menu.querySelector('a')?.focus();
 
-        menu.addEventListener('animationend', () => {
-            document.addEventListener('click', docClick);
-        }, { once: true });
+        menu.addEventListener(
+            'animationend',
+            () => {
+                document.addEventListener('click', docClick);
+            },
+            { once: true },
+        );
     }
 
     function closeMenu({ returnFocus = false } = {}) {
@@ -39,9 +43,13 @@ export function navbar() {
         hamburger.setAttribute('aria-label', 'Open menu');
         document.removeEventListener('click', docClick);
 
-        menu.addEventListener('animationend', () => {
-            menu.classList.remove('open', 'slide-back');
-        }, { once: true });
+        menu.addEventListener(
+            'animationend',
+            () => {
+                menu.classList.remove('open', 'slide-back');
+            },
+            { once: true },
+        );
 
         if (returnFocus) {
             hamburger.focus();
@@ -69,7 +77,11 @@ export function navbar() {
 
     // tabbing out of the menu (past the last link) closes it
     menu.addEventListener('focusout', (e) => {
-        if (isOpen() && !menu.contains(e.relatedTarget) && e.relatedTarget !== hamburger) {
+        if (
+            isOpen() &&
+            !menu.contains(e.relatedTarget) &&
+            e.relatedTarget !== hamburger
+        ) {
             closeMenu();
         }
     });

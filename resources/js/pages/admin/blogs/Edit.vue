@@ -60,7 +60,9 @@ const src = (m: Media) => `/${m.desktop_path ?? m.original_path}`;
             <p class="mb-2 text-sm text-muted-foreground">
                 Section {{ section.position }}
                 <span v-if="section.image">
-                    · image: {{ section.image.name }} ({{ section.image_position }})
+                    · image: {{ section.image.name }} ({{
+                        section.image_position
+                    }})
                 </span>
             </p>
             <p class="whitespace-pre-line">{{ section.content }}</p>

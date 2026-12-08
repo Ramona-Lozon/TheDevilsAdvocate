@@ -1,7 +1,6 @@
 @use '../base/baseStyles' as a;
 @use '../components/fonts' as f;
 
-
 // wraps the blog directory; same as the About page: 80% of the screen width, centred
 .blog-directory {
     width: 80vw;
@@ -10,17 +9,17 @@
 
 .blog-buttons {
     display: flex;
-    flex-direction:column;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
 .blog-button {
     display: flex;
-    flex-direction: column;       // phones: image above the text
+    flex-direction: column; // phones: image above the text
     align-items: center;
     width: 100%;
-    max-width: 50rem;             // every card the same width; long text wraps instead of stretching
+    max-width: 50rem; // every card the same width; long text wraps instead of stretching
     box-sizing: border-box;
     padding: 0 0.625rem;
     color: a.$text-color;
@@ -28,7 +27,7 @@
     background-color: a.$primary-color;
     border: 2px solid a.$secondary-color;
     border-radius: 15px;
-    font-family: "Inclusive Sans", sans-serif;
+    font-family: 'Inclusive Sans', sans-serif;
     margin: 0.3125rem;
 }
 
@@ -58,10 +57,10 @@
     display: block;
     width: 12.5rem;
     height: 12.5rem;
-    object-fit: cover;            // crop to the square instead of squashing
+    object-fit: cover; // crop to the square instead of squashing
     border-radius: 20px;
     margin: 1.25rem;
-    flex-shrink: 0;               // don't let long text squeeze the image
+    flex-shrink: 0; // don't let long text squeeze the image
 }
 
 .blog-post-details {
@@ -69,7 +68,7 @@
     flex-direction: column;
     align-items: baseline;
     justify-content: center;
-    flex: 1;                      // text takes the remaining space and wraps
+    flex: 1; // text takes the remaining space and wraps
     min-width: 0;
     padding-bottom: 1.25rem;
     h2 {
@@ -82,7 +81,7 @@
 
 @media (min-width: 56.25em) {
     .blog-button {
-        flex-direction: row;      // desktop: image beside the text
+        flex-direction: row; // desktop: image beside the text
     }
     .blog-post-details {
         padding-bottom: 0;

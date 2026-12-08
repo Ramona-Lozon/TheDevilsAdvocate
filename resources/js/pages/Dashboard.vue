@@ -65,13 +65,17 @@ const formatDate = (date: string) =>
             <Card>
                 <CardHeader>
                     <CardDescription>Published posts</CardDescription>
-                    <CardTitle class="text-3xl">{{ stats.published }}</CardTitle>
+                    <CardTitle class="text-3xl">{{
+                        stats.published
+                    }}</CardTitle>
                 </CardHeader>
             </Card>
             <Card>
                 <CardHeader>
                     <CardDescription>Drafts &amp; scheduled</CardDescription>
-                    <CardTitle class="text-3xl">{{ stats.unpublished }}</CardTitle>
+                    <CardTitle class="text-3xl">{{
+                        stats.unpublished
+                    }}</CardTitle>
                 </CardHeader>
             </Card>
             <Card>
@@ -94,19 +98,23 @@ const formatDate = (date: string) =>
 
         <!-- Latest blog posts and recent messages, side by side on wide screens -->
         <div class="grid gap-4 xl:grid-cols-2">
-
             <!-- Latest blog posts -->
             <Card>
                 <CardHeader>
                     <CardTitle>Latest blog posts</CardTitle>
                     <CardDescription>
                         The 5 most recently created posts, including drafts.
-                        <Link href="/admin/blogs" class="underline">See all posts</Link>
+                        <Link href="/admin/blogs" class="underline"
+                            >See all posts</Link
+                        >
                     </CardDescription>
                 </CardHeader>
 
                 <CardContent>
-                    <p v-if="!latestBlogs.length" class="text-sm text-muted-foreground">
+                    <p
+                        v-if="!latestBlogs.length"
+                        class="text-sm text-muted-foreground"
+                    >
                         No blog posts yet.
                     </p>
 
@@ -122,16 +130,28 @@ const formatDate = (date: string) =>
                                 alt=""
                                 class="size-12 shrink-0 rounded-md object-cover"
                             />
-                            <div v-else class="size-12 shrink-0 rounded-md bg-muted" />
+                            <div
+                                v-else
+                                class="size-12 shrink-0 rounded-md bg-muted"
+                            />
 
                             <div class="min-w-0 flex-1">
-                                <p class="truncate font-medium">{{ blog.title }}</p>
+                                <p class="truncate font-medium">
+                                    {{ blog.title }}
+                                </p>
                                 <p class="text-sm text-muted-foreground">
-                                    <template v-if="blog.is_published && blog.published_at">
-                                        Published {{ formatDate(blog.published_at) }}
+                                    <template
+                                        v-if="
+                                            blog.is_published &&
+                                            blog.published_at
+                                        "
+                                    >
+                                        Published
+                                        {{ formatDate(blog.published_at) }}
                                     </template>
                                     <template v-else-if="blog.published_at">
-                                        Scheduled for {{ formatDate(blog.published_at) }}
+                                        Scheduled for
+                                        {{ formatDate(blog.published_at) }}
                                     </template>
                                     <template v-else>Draft</template>
                                 </p>
@@ -147,7 +167,10 @@ const formatDate = (date: string) =>
                                 >
                                     View
                                 </a>
-                                <Link :href="`/admin/blogs/${blog.id}/edit`" class="underline">
+                                <Link
+                                    :href="`/admin/blogs/${blog.id}/edit`"
+                                    class="underline"
+                                >
                                     Edit
                                 </Link>
                             </div>
@@ -162,12 +185,17 @@ const formatDate = (date: string) =>
                     <CardTitle>Recent messages</CardTitle>
                     <CardDescription>
                         The 5 newest contact form messages.
-                        <Link href="/admin/contacts" class="underline">See all messages</Link>
+                        <Link href="/admin/contacts" class="underline"
+                            >See all messages</Link
+                        >
                     </CardDescription>
                 </CardHeader>
 
                 <CardContent>
-                    <p v-if="!latestContacts.length" class="text-sm text-muted-foreground">
+                    <p
+                        v-if="!latestContacts.length"
+                        class="text-sm text-muted-foreground"
+                    >
                         No messages yet.
                     </p>
 
@@ -180,18 +208,34 @@ const formatDate = (date: string) =>
                                 <!-- dot for unread messages -->
                                 <span
                                     class="mt-2 size-2 shrink-0 rounded-full"
-                                    :class="contact.is_read ? 'bg-transparent' : 'bg-red-600'"
+                                    :class="
+                                        contact.is_read
+                                            ? 'bg-transparent'
+                                            : 'bg-red-600'
+                                    "
                                 />
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-baseline justify-between gap-4">
-                                        <p class="truncate" :class="{ 'font-semibold': !contact.is_read }">
+                                    <div
+                                        class="flex items-baseline justify-between gap-4"
+                                    >
+                                        <p
+                                            class="truncate"
+                                            :class="{
+                                                'font-semibold':
+                                                    !contact.is_read,
+                                            }"
+                                        >
                                             {{ contact.name }}
                                         </p>
-                                        <span class="shrink-0 text-sm text-muted-foreground">
+                                        <span
+                                            class="shrink-0 text-sm text-muted-foreground"
+                                        >
                                             {{ formatDate(contact.created_at) }}
                                         </span>
                                     </div>
-                                    <p class="truncate text-sm text-muted-foreground">
+                                    <p
+                                        class="truncate text-sm text-muted-foreground"
+                                    >
                                         {{ contact.preview }}
                                     </p>
                                 </div>

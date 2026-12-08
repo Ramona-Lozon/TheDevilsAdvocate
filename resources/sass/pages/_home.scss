@@ -13,8 +13,8 @@
     position: relative;
     display: flex;
     width: 100vw;
-    
-    #hero-title {   
+
+    #hero-title {
         position: absolute;
         top: 20%;
         left: 0;
@@ -22,25 +22,25 @@
         background-color: rgb(20, 0, 0);
         padding: 0.9375rem 0;
         z-index: 1;
-        
+
         h1 {
             margin: 0;
             padding-left: 10%;
             // h1 is bold like the old h3; the size comes from .title-font
         }
     }
-    
+
     picture {
         display: block;
         width: 100%;
 
-    img {
-        display: block;
-        object-fit:cover;
-        max-height: 18.75rem;
-        min-width: 100%;
-        object-position: center;
-    }
+        img {
+            display: block;
+            object-fit: cover;
+            max-height: 18.75rem;
+            min-width: 100%;
+            object-position: center;
+        }
     }
 }
 
@@ -61,35 +61,31 @@
     flex-direction: column;
 }
 
-    @media (max-width: 31.25em) {
-    
+@media (max-width: 31.25em) {
     #hero-title-header {
-            
-        #aboutTitle {   
-            padding:0;
+        #aboutTitle {
+            padding: 0;
         }
 
         img {
-            max-height: 9.375rem
+            max-height: 9.375rem;
         }
     }
 }
 
-@media (min-width:31.25em) {
+@media (min-width: 31.25em) {
     #bottom-nav {
-    width: 100%;
-    margin: 1.25rem auto;
-    flex-direction: row;
-    justify-content:center;
-}
+        width: 100%;
+        margin: 1.25rem auto;
+        flex-direction: row;
+        justify-content: center;
+    }
 }
 
 @media (max-width: 56.25em) {
     #hero-title-header {
         img {
-            max-height: 12.5rem
+            max-height: 12.5rem;
         }
     }
-
-    }
-
+}

@@ -50,11 +50,17 @@ const formatDateTime = (date: string) =>
 
 // move to the spam folder, or back to the inbox
 function setSpam(isSpam: boolean) {
-    router.patch(`/admin/contacts/${props.contact.id}/spam`, { is_spam: isSpam });
+    router.patch(`/admin/contacts/${props.contact.id}/spam`, {
+        is_spam: isSpam,
+    });
 }
 
 function deleteMessage() {
-    if (confirm(`Delete the message from ${props.contact.name}? Its replies will be deleted too. This can't be undone.`)) {
+    if (
+        confirm(
+            `Delete the message from ${props.contact.name}? Its replies will be deleted too. This can't be undone.`,
+        )
+    ) {
         router.delete(`/admin/contacts/${props.contact.id}`);
     }
 }
@@ -66,16 +72,27 @@ function deleteMessage() {
     <div class="flex max-w-3xl flex-col gap-4 p-4">
         <div class="flex items-center justify-between gap-4">
             <Link
-                :href="contact.is_spam ? '/admin/contacts?folder=spam' : '/admin/contacts'"
+                :href="
+                    contact.is_spam
+                        ? '/admin/contacts?folder=spam'
+                        : '/admin/contacts'
+                "
                 class="text-sm underline"
             >
                 &larr; {{ contact.is_spam ? 'Back to spam' : 'All messages' }}
             </Link>
             <div class="flex gap-2">
-                <Button v-if="!contact.is_spam" variant="outline" size="sm" @click="setSpam(true)">
+                <Button
+                    v-if="!contact.is_spam"
+                    variant="outline"
+                    size="sm"
+                    @click="setSpam(true)"
+                >
                     Mark as spam
                 </Button>
-                <Button variant="destructive" size="sm" @click="deleteMessage">Delete</Button>
+                <Button variant="destructive" size="sm" @click="deleteMessage"
+                    >Delete</Button
+                >
             </div>
         </div>
 
@@ -87,7 +104,9 @@ function deleteMessage() {
         >
             <p class="text-sm">
                 This message is in Spam.
-                <template v-if="contact.spam_reason">Reason: {{ contact.spam_reason }}.</template>
+                <template v-if="contact.spam_reason"
+                    >Reason: {{ contact.spam_reason }}.</template
+                >
             </p>
             <Button size="sm" @click="setSpam(false)">Not spam</Button>
         </div>
@@ -97,7 +116,9 @@ function deleteMessage() {
             <CardHeader>
                 <CardTitle>{{ contact.name }}</CardTitle>
                 <CardDescription>
-                    <a :href="`mailto:${contact.email}`" class="underline">{{ contact.email }}</a>
+                    <a :href="`mailto:${contact.email}`" class="underline">{{
+                        contact.email
+                    }}</a>
                     · {{ formatDateTime(contact.created_at) }}
                 </CardDescription>
             </CardHeader>
@@ -112,7 +133,9 @@ function deleteMessage() {
                 <CardTitle class="text-base">{{ reply.subject }}</CardTitle>
                 <CardDescription>
                     Sent {{ formatDateTime(reply.created_at) }}
-                    <template v-if="reply.sent_by">by {{ reply.sent_by }}</template>
+                    <template v-if="reply.sent_by"
+                        >by {{ reply.sent_by }}</template
+                    >
                 </CardDescription>
             </CardHeader>
             <CardContent>
@@ -125,8 +148,9 @@ function deleteMessage() {
             <CardHeader>
                 <CardTitle class="text-base">Reply by email</CardTitle>
                 <CardDescription>
-                    Sent to {{ contact.email }}. The email starts with "Hi {{ contact.name }}," and
-                    ends with your signature and a quote of their message, so just write the middle.
+                    Sent to {{ contact.email }}. The email starts with "Hi
+                    {{ contact.name }}," and ends with your signature and a
+                    quote of their message, so just write the middle.
                 </CardDescription>
             </CardHeader>
             <CardContent>

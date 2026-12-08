@@ -39,7 +39,11 @@ const formatDate = (date: string) =>
     });
 
 function emptySpam() {
-    if (confirm(`Permanently delete all ${props.spamCount} spam messages? This can't be undone.`)) {
+    if (
+        confirm(
+            `Permanently delete all ${props.spamCount} spam messages? This can't be undone.`,
+        )
+    ) {
         router.delete('/admin/contacts/spam');
     }
 }
@@ -61,7 +65,9 @@ function emptySpam() {
                     :aria-current="folder === 'inbox' ? 'page' : undefined"
                 >
                     Inbox
-                    <Badge v-if="unreadCount" variant="destructive">{{ unreadCount }} unread</Badge>
+                    <Badge v-if="unreadCount" variant="destructive"
+                        >{{ unreadCount }} unread</Badge
+                    >
                 </Link>
                 <Link
                     href="/admin/contacts?folder=spam"
@@ -70,7 +76,9 @@ function emptySpam() {
                     :aria-current="folder === 'spam' ? 'page' : undefined"
                 >
                     Spam
-                    <Badge v-if="spamCount" variant="secondary">{{ spamCount }}</Badge>
+                    <Badge v-if="spamCount" variant="secondary">{{
+                        spamCount
+                    }}</Badge>
                 </Link>
             </nav>
 
@@ -85,13 +93,15 @@ function emptySpam() {
         </div>
 
         <p v-if="folder === 'spam'" class="text-sm text-muted-foreground">
-            Messages the site flagged as likely spam. Open one and choose "Not spam" to move it to the inbox.
+            Messages the site flagged as likely spam. Open one and choose "Not
+            spam" to move it to the inbox.
         </p>
 
         <p v-if="!contacts.data.length" class="text-sm text-muted-foreground">
             <template v-if="folder === 'spam'">No spam. Nice.</template>
             <template v-else>
-                No messages yet. Messages sent through the website's contact form will appear here.
+                No messages yet. Messages sent through the website's contact
+                form will appear here.
             </template>
         </p>
 
@@ -104,26 +114,41 @@ function emptySpam() {
                     <!-- dot for unread messages -->
                     <span
                         class="mt-2 size-2 shrink-0 rounded-full"
-                        :class="contact.is_read ? 'bg-transparent' : 'bg-red-600'"
+                        :class="
+                            contact.is_read ? 'bg-transparent' : 'bg-red-600'
+                        "
                     />
 
                     <div class="min-w-0 flex-1">
                         <div class="flex items-baseline justify-between gap-4">
-                            <p class="truncate" :class="{ 'font-semibold': !contact.is_read }">
+                            <p
+                                class="truncate"
+                                :class="{ 'font-semibold': !contact.is_read }"
+                            >
                                 {{ contact.name }}
                                 <span class="font-normal text-muted-foreground">
                                     &lt;{{ contact.email }}&gt;
                                 </span>
                             </p>
-                            <span class="shrink-0 text-sm text-muted-foreground">
+                            <span
+                                class="shrink-0 text-sm text-muted-foreground"
+                            >
                                 {{ formatDate(contact.created_at) }}
                             </span>
                         </div>
-                        <p class="truncate text-sm text-muted-foreground">{{ contact.preview }}</p>
-                        <p v-if="folder === 'spam' && contact.spam_reason" class="mt-1 text-xs text-muted-foreground">
+                        <p class="truncate text-sm text-muted-foreground">
+                            {{ contact.preview }}
+                        </p>
+                        <p
+                            v-if="folder === 'spam' && contact.spam_reason"
+                            class="mt-1 text-xs text-muted-foreground"
+                        >
                             Flagged: {{ contact.spam_reason }}
                         </p>
-                        <p v-if="contact.replies_count" class="mt-1 text-xs text-muted-foreground">
+                        <p
+                            v-if="contact.replies_count"
+                            class="mt-1 text-xs text-muted-foreground"
+                        >
                             Replied ({{ contact.replies_count }})
                         </p>
                     </div>
@@ -132,7 +157,11 @@ function emptySpam() {
         </ul>
 
         <!-- page numbers, only when there's more than one page -->
-        <nav v-if="contacts.last_page > 1" aria-label="Pages" class="flex flex-wrap gap-1">
+        <nav
+            v-if="contacts.last_page > 1"
+            aria-label="Pages"
+            class="flex flex-wrap gap-1"
+        >
             <template v-for="link in contacts.links" :key="link.label">
                 <!-- labels come from Laravel and include &laquo; / &raquo; arrows, hence v-html -->
                 <Link

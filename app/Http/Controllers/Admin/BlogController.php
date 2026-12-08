@@ -30,7 +30,7 @@ class BlogController extends Controller
     {
         return Inertia::render('admin/blogs/Edit', [
             // the post with its sections (and each section's image) and its links
-            'blog'  => $blog->load('heroImage', 'sections.image', 'links'),
+            'blog' => $blog->load('heroImage', 'sections.image', 'links'),
             // every image in the library, so Zoe can pick one for a section
             'media' => Media::all(),
         ]);
