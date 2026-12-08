@@ -1,0 +1,97 @@
+$primary-color: black;
+$secondary-color: darkred; // borders and button backgrounds
+
+// Text colours. darkred text on the dark background is only 2:1 contrast; text needs
+// at least 4.5:1 to be readable (WCAG AA), so text uses a brighter red.
+$text-color: #e53935; // 4.8:1 on the page background
+$on-red-text: #fbeaea; // text on darkred backgrounds (hover states), 8.6:1
+$focus-color: #ff8a80; // keyboard focus outline
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(20, 0, 0);
+}
+
+main {
+    // min-height (not height): fills the screen on short pages,
+    // but grows with long pages instead of spilling over the footer
+    min-height: 100vh;
+}
+
+.button {
+    width: fit-content;
+    min-width: 9.375rem;
+    color: $text-color;
+    text-decoration: none;
+    box-sizing: border-box;
+    height: 3.125rem;
+    display: flex;
+    padding: 0 0.625rem 0 0.625rem;
+    justify-content: center;
+    align-items: center;
+    background-color: $primary-color;
+    border-color: $secondary-color;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 15px;
+    font-family: 'Inclusive Sans', sans-serif;
+    margin: 0.3125rem;
+}
+
+.button:hover {
+    background-color: $secondary-color;
+    border-color: $primary-color;
+    border-style: solid;
+    color: $on-red-text;
+    cursor: pointer;
+}
+
+// ---------------------------------------------------------------
+// Accessibility helpers
+// ---------------------------------------------------------------
+
+// A clear outline on whatever has keyboard focus. :focus-visible only shows it for
+// keyboard users, so mouse clicks don't leave outlines behind.
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid $focus-color;
+    outline-offset: 3px;
+}
+
+// Hides something visually but keeps it for screen readers (used for form labels)
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+// For visitors who have turned on "reduce motion" in their device settings:
+// the neon flicker, menu slide and smooth scrolling become instant. Animations are
+// shortened rather than removed so the menu script's animationend events still fire.
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,16 @@
+footer {
+    height: 6.25rem;
+    width: 100%;
+
+    div {
+        margin-left: 10vw;
+        a {
+            color: #8a8a8a; // was rgb(39, 39, 39): 1.4:1 contrast, now 5.9:1
+            font-family: 'capellina-caps', serif;
+            text-decoration: none;
+        }
+    }
+    nav {
+        margin: 0.625rem auto 0.625rem auto;
+    }
+}
