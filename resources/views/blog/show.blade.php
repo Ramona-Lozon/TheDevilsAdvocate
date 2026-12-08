@@ -9,18 +9,27 @@
                 <h2 class="title-font">{{ $section->heading }}</h2>
             @endif
 
+            {{--
+                Section content is HTML from the CMS editor (paragraphs, bold, links, lists).
+                It was cleaned by App\Services\BlogContentSanitizer before it was saved,
+                which is why it's safe to print unescaped with {!! !!} here.
+            --}}
             @if (! $section->image)
-                <p class="blog-content paragraph-text">{{ $section->content }}</p>
+                <div class="blog-content paragraph-text">{!! $section->content !!}</div>
 
             @elseif ($section->image_position === 'top')
                 <div class="img-box">@include('partials.picture', ['media' => $section->image])</div>
-                <p class="blog-content paragraph-text">{{ $section->content }}</p>
+                @if ($section->content !== '')
+                    <div class="blog-content paragraph-text">{!! $section->content !!}</div>
+                @endif
 
             @else {{-- left or right --}}
                 <div class="dynamic-text {{ $section->image_position === 'left' ? 'image-left' : '' }}">
-                    <div class="dynamic-box">
-                        <p class="dynamic-content paragraph-text">{{ $section->content }}</p>
-                    </div>
+                    @if ($section->content !== '')
+                        <div class="dynamic-box">
+                            <div class="dynamic-content paragraph-text">{!! $section->content !!}</div>
+                        </div>
+                    @endif
                     <div class="img-box">@include('partials.picture', ['media' => $section->image])</div>
                 </div>
             @endif

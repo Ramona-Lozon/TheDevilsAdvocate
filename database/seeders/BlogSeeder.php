@@ -54,7 +54,7 @@ class BlogSeeder extends Seeder
         foreach ($paragraphs as $index => $paragraph) {
             $hello->sections()->create([
                 'position' => $index + 1,
-                'content' => $paragraph,
+                'content' => $this->paragraph($paragraph),
             ]);
         }
 
@@ -116,7 +116,17 @@ class BlogSeeder extends Seeder
 
         // Number the sections in the order they're listed above
         foreach ($sections as $index => $section) {
+            $section['content'] = $this->paragraph($section['content']);
             $acorn->sections()->create($section + ['position' => $index + 1]);
         }
+    }
+
+    /**
+     * Section content is saved as HTML (the CMS editor writes HTML), so wrap
+     * the plain text above in a paragraph. e() escapes characters like < and &.
+     */
+    private function paragraph(string $text): string
+    {
+        return '<p>'.e(trim($text)).'</p>';
     }
 }

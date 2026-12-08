@@ -14,6 +14,9 @@
         "@inertiajs/vite": "^3.0.0",
         "@inertiajs/vue3": "^3.0.0",
         "@lucide/vue": "^1.17.0",
+        "@tiptap/pm": "^3.35.2",
+        "@tiptap/starter-kit": "^3.35.2",
+        "@tiptap/vue-3": "^3.35.2",
         "@vueuse/core": "^12.8.2",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -33,8 +36,8 @@
         "concurrently": "^10.0.3",
         "sass": "^1.108.2",
         "typescript": "^5.2.2",
-        "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-        "vite-plus": "1.4.0",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+        "vite-plus": "^1.9.0",
         "vue-tsc": "^3.3.13"
     },
     "optionalDependencies": {
@@ -47,6 +50,6 @@
         "lightningcss-win32-x64-msvc": "^1.29.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
     }
 }

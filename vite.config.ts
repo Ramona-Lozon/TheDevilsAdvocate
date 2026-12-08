@@ -76,6 +76,8 @@ export default defineConfig({
         ignorePatterns: [
             '.github/**',
             'composer.json',
+            // built files from `npm run build`, not source code
+            'public/build/**',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
         ],

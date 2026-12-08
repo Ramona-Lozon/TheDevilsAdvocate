@@ -30,7 +30,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('admin', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('admin')->name('admin.')->group(function () {
-        Route::resource('blogs', AdminBlogController::class)->only(['index', 'edit']);
+        // Blog posts: list, new, edit, delete. There's no admin "show" page;
+        // the Edit page links to the post on the public site instead.
+        Route::resource('blogs', AdminBlogController::class)->except(['show']);
 
         // Contact form messages: inbox/spam folders, read, reply by email, mark as spam, delete
         Route::get('contacts', [AdminContactController::class, 'index'])->name('contacts.index');
