@@ -28,5 +28,14 @@ class ContactsSeeder extends Seeder
                 'read_at' => $i < 2 ? now()->subDays(3 - $i) : null,
             ])->save();
         }
+
+        // one sample spam message, so the Spam folder has something to show
+        Contacts::create([
+            'name' => fake()->name(),
+            'email' => fake()->safeEmail(),
+            'msg' => 'Boost your SEO today! https://example.com/seo https://example.com/deal https://example.com/now',
+            'is_spam' => true,
+            'spam_reason' => '3 links in the message',
+        ]);
     }
 }

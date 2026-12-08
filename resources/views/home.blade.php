@@ -23,17 +23,10 @@
                                 </ul>
                         </article>
 
-    <section id="bottom-nav">
-        <button class="button">
-            <a class="title-font" href="{{ route('about') }}">About</a>
-        </button>
-    
-        <button class="button">
-            <a class="title-font" href="{{ route('blog') }}">Blog</a>
-        </button>
-        
-        <button class="button">
-            <a class="title-font" href="{{ route('contact') }}">Contact</a>
-        </button>
-    </section>
+    {{-- links styled as buttons (a link inside a <button> is invalid and needs two Tab presses) --}}
+    <nav id="bottom-nav" aria-label="More pages">
+        <a class="button title-font" href="{{ route('about') }}">About</a>
+        <a class="button title-font" href="{{ route('blog') }}">Blog</a>
+        <a class="button title-font" href="{{ route('contact') }}">Contact</a>
+    </nav>
 @endsection

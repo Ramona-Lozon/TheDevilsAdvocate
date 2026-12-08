@@ -20,7 +20,7 @@
 }
 
 #contactTitle {
-        margin: 10px 0 10px 0;
+        margin: 0.625rem 0 0.625rem 0;
 }
 
 .input-form {
@@ -33,30 +33,34 @@
 .form-box {
     background-color: a.$primary-color;
     border-color: a.$secondary-color;
-    color: a.$secondary-color;
+    color: a.$text-color;
     border-style: solid;
     border-radius: 4px;
-    padding: 10px;
+    padding: 0.625rem;
     height:auto;
     overflow: hidden;
     text-align: center;
-    margin: 10px 0 10px 0;
-    width: 300px;
+    margin: 0.625rem 0 0.625rem 0;
+    width: 18.75rem;
+
+    &::placeholder {
+        color: #b88a8a; // readable on black (7:1)
+    }
 }
 
 #send-button {
-       margin: 10px 0 10px 0;
+       margin: 0.625rem 0 0.625rem 0;
 }
 
 #feedback {
-    color: a.$secondary-color;
+    color: a.$text-color;
 }
 
 // validation messages under each field
 .form-error {
-    color: a.$secondary-color;
+    color: a.$text-color;
     font-family: "Inclusive Sans", sans-serif;
-    margin: -5px 0 10px 0;
+    margin: -0.3125rem 0 0.625rem 0;
 }
 
 // spam trap: moved off-screen instead of display:none, which some bots detect

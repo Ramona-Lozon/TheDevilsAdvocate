@@ -19,6 +19,8 @@ const props = defineProps<{
         name: string;
         email: string;
         msg: string;
+        is_spam: boolean;
+        spam_reason: string | null;
         created_at: string;
     };
     replies: {
@@ -46,6 +48,11 @@ const formatDateTime = (date: string) =>
         minute: '2-digit',
     });
 
+// move to the spam folder, or back to the inbox
+function setSpam(isSpam: boolean) {
+    router.patch(`/admin/contacts/${props.contact.id}/spam`, { is_spam: isSpam });
+}
+
 function deleteMessage() {
     if (confirm(`Delete the message from ${props.contact.name}? Its replies will be deleted too. This can't be undone.`)) {
         router.delete(`/admin/contacts/${props.contact.id}`);
@@ -58,8 +65,31 @@ function deleteMessage() {
 
     <div class="flex max-w-3xl flex-col gap-4 p-4">
         <div class="flex items-center justify-between gap-4">
-            <Link href="/admin/contacts" class="text-sm underline">&larr; All messages</Link>
-            <Button variant="destructive" size="sm" @click="deleteMessage">Delete</Button>
+            <Link
+                :href="contact.is_spam ? '/admin/contacts?folder=spam' : '/admin/contacts'"
+                class="text-sm underline"
+            >
+                &larr; {{ contact.is_spam ? 'Back to spam' : 'All messages' }}
+            </Link>
+            <div class="flex gap-2">
+                <Button v-if="!contact.is_spam" variant="outline" size="sm" @click="setSpam(true)">
+                    Mark as spam
+                </Button>
+                <Button variant="destructive" size="sm" @click="deleteMessage">Delete</Button>
+            </div>
+        </div>
+
+        <!-- shown when the message is in the spam folder -->
+        <div
+            v-if="contact.is_spam"
+            class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/60 p-4"
+            role="note"
+        >
+            <p class="text-sm">
+                This message is in Spam.
+                <template v-if="contact.spam_reason">Reason: {{ contact.spam_reason }}.</template>
+            </p>
+            <Button size="sm" @click="setSpam(false)">Not spam</Button>
         </div>
 
         <!-- the original message -->

@@ -6,7 +6,7 @@
     flex-direction: column;
     width: 100vw;
     align-items: center;
-    margin: 20px auto 20px auto;
+    margin: 1.25rem auto 1.25rem auto;
 }
 
 #hero-title-header {
@@ -20,12 +20,13 @@
         left: 0;
         width: 100%;
         background-color: rgb(20, 0, 0);
-        padding: 15px 0;
+        padding: 0.9375rem 0;
         z-index: 1;
         
-        h3 {
+        h1 {
             margin: 0;
             padding-left: 10%;
+            // h1 is bold like the old h3; the size comes from .title-font
         }
     }
     
@@ -36,7 +37,7 @@
     img {
         display: block;
         object-fit:cover;
-        max-height: 300px;
+        max-height: 18.75rem;
         min-width: 100%;
         object-position: center;
     }
@@ -54,11 +55,13 @@
 .info-section {
     position: relative;
     display: flex;
-    width: 90vw;
+    // same as the About page: 80% of the screen width, centred, so text never touches the edges
+    width: 80vw;
+    margin: 0 auto;
     flex-direction: column;
 }
 
-    @media (max-width: 500px) {
+    @media (max-width: 31.25em) {
     
     #hero-title-header {
             
@@ -67,24 +70,24 @@
         }
 
         img {
-            max-height: 150px
+            max-height: 9.375rem
         }
     }
 }
 
-@media (min-width:500px) {
+@media (min-width:31.25em) {
     #bottom-nav {
     width: 100%;
-    margin: 20px auto;
+    margin: 1.25rem auto;
     flex-direction: row;
     justify-content:center;
 }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
     #hero-title-header {
         img {
-            max-height: 200px
+            max-height: 12.5rem
         }
     }
 

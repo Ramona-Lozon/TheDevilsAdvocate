@@ -3,7 +3,7 @@
     flex-direction: column;
     width: 80vw;
     justify-content: center;
-    margin: 100px auto 10px auto;
+    margin: 6.25rem auto 0.625rem auto;
 }
 
 #about-title {
@@ -15,7 +15,7 @@
     justify-content: center;
 
     #zoe-box {
-        margin-right: 20px;
+        margin-right: 1.25rem;
     }
     
     img {
@@ -33,7 +33,7 @@
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 
 #zoe-selfie {
     flex-direction: column;
@@ -42,7 +42,7 @@
 
         div {
             text-align: center;
-            margin: 50px auto 50px auto; 
+            margin: 3.125rem auto 3.125rem auto; 
         }
 
             img {
@@ -57,11 +57,11 @@
         height: auto;
         display: block;
         border-radius: 20px;
-        margin-right: 20px;
+        margin-right: 1.25rem;
     }
 
         #description-box {
-                        margin-top: 30px;
+                        margin-top: 1.875rem;
         #about-desc {
             text-align: center;
         }

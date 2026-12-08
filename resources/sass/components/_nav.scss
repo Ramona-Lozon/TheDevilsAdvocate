@@ -4,13 +4,14 @@
 
 .header {
     position: sticky;
-    top: 0px;
+    top: 0;
     z-index: 100;
     margin: 0;
     width: 100vw;
 }
 
-nav {
+// scoped to the header so it doesn't affect the other <nav>s (bottom links, footer)
+.header nav {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -20,16 +21,23 @@ nav {
 #logo {
     opacity: 0.3;
     display: flex;
-    width: 50px;
-    height: 50px;
-    margin-left: 10px;
+    width: 3.125rem;
+    height: 3.125rem;
+    margin-left: 0.625rem;
     background-image: url("/images/TDALogo.svg");
     background-repeat: no-repeat;
+    background-size: contain;
 }
 
 #tda-title {
     margin-right: auto;
-    opacity: 0.3;
+}
+
+// was an <h3>; this keeps the same look without making it a heading
+.nav-title {
+    display: block;
+    font-weight: bold;
+    margin: 1em 0;
 }
 
 .m-l-nav-item {
@@ -37,34 +45,36 @@ nav {
 }
 
 .hamburger {
+    // it's a <button> now, so clear the browser's default button styles
+    background: none;
+    border: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    opacity: 0.3;
-    width: 30px;
-    height: 20px;
-    margin: 0 20px 0 auto;
+    width: 1.875rem;
+    height: 1.25rem;
+    margin: 0 1.25rem 0 auto;
     position: relative;
     cursor: pointer;
         span {
             display: block;
             width: 100%;
             height: 2px;
-            background-color: a.$secondary-color;
+            background-color: a.$text-color;
             border-radius: 2px;
         }
      }
 
-nav:hover {
+// :focus-within gives keyboard users the same effect as hovering with a mouse
+.header nav:hover,
+.header nav:focus-within {
     background: rgba(0, 0, 0, 1);
-    .hamburger {opacity: 100%;}
-    .hamburger:hover {animation: neonFlicker 1.5s infinite alternate;}
-    .m-l-nav-item {opacity: 100;}
-    .m-l-nav-item:hover {animation: neonFlicker 1.5s infinite alternate;}
-    #tda-title {opacity: 100;}
-    #tda-title:hover {animation: neonFlicker 1.5s infinite alternate;}
+    .hamburger:hover, .hamburger:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
+    .m-l-nav-item:hover, .m-l-nav-item:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
+    #tda-title:hover, #tda-title:focus-visible {animation: neonFlicker 1.5s infinite alternate;}
     #logo {opacity: 100;}
-    #logo:hover {animation: neonFlickerObject 1.5s infinite alternate;}
+    #logo:hover, #logo:focus-visible {animation: neonFlickerObject 1.5s infinite alternate;}
     }
 
     @keyframes neonFlicker {
@@ -83,21 +93,21 @@ nav:hover {
     position: absolute;
     background-color: black;
     padding: 1px;
-    top: 80px;
+    top: 5rem;
     right: -100%;
-    width: 200px;
+    width: 12.5rem;
     list-style: none;
     li {
         A {
         display: flex;
         text-decoration: none;
-        color: a.$secondary-color;
-        margin: 0px 20px 0px 20px;
+        color: a.$text-color;
+        margin: 0 1.25rem 0 1.25rem;
         font-family: f.$primary-font;
-        font-size: 40px;
-        padding: 10px;
+        font-size: 2.5rem;
+        padding: 0.625rem;
         }
-        a:hover {animation: neonFlickerObject 1.5s infinite alternate;}
+        a:hover, a:focus-visible {animation: neonFlickerObject 1.5s infinite alternate;}
 }}
 
 .slide-out {
@@ -128,7 +138,7 @@ nav:hover {
 
   .hamburger.X span:nth-child(1) {
     transform: rotate(45deg);
-    top: 10px;
+    top: 0.625rem;
     position:absolute;
   }
   
@@ -138,11 +148,11 @@ nav:hover {
   
   .hamburger.X span:nth-child(3) {
     transform: rotate(-45deg);
-    top: 10px;
+    top: 0.625rem;
     position: absolute;
   }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
 
     .hamburger {
         display: none;
@@ -154,10 +164,9 @@ nav:hover {
     .m-l-nav-item {
         display: flex;
         text-decoration: none;
-        color: a.$secondary-color;
-        opacity: 0.4;
-        margin: 0px 20px 0px 20px;
+        color: a.$text-color;
+        margin: 0 1.25rem 0 1.25rem;
         font-family: f.$primary-font;
-        font-size: 40px;
+        font-size: 2.5rem;
 }
 }

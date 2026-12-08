@@ -26,7 +26,7 @@ class DashboardController extends Controller
                 // drafts (no date yet) and posts scheduled for a future date
                 'unpublished' => Blog::count() - $publishedCount,
                 'media' => Media::count(),
-                'unreadMessages' => Contacts::unread()->count(),
+                'unreadMessages' => Contacts::inbox()->unread()->count(), // spam isn't counted
             ],
 
             // the 5 most recently created posts, drafts included, so Zoe can jump back into one
@@ -45,8 +45,8 @@ class DashboardController extends Controller
                         : null,
                 ]),
 
-            // the 5 newest contact form messages, read or not
-            'latestContacts' => Contacts::latest()
+            // the 5 newest contact form messages, read or not (spam stays in the Spam folder)
+            'latestContacts' => Contacts::inbox()->latest()
                 ->take(5)
                 ->get()
                 ->map(fn (Contacts $contact) => [

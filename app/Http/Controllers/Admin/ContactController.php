@@ -16,14 +16,20 @@ use Throwable;
 class ContactController extends Controller
 {
     /**
-     * GET /admin/contacts
-     * Every contact form message, newest first, 20 per page.
+     * GET /admin/contacts            (inbox)
+     * GET /admin/contacts?folder=spam (spam folder)
+     * Contact form messages, newest first, 20 per page.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        $contacts = Contacts::withCount('replies')
+        $folder = $request->query('folder') === 'spam' ? 'spam' : 'inbox';
+
+        $contacts = Contacts::query()
+            ->where('is_spam', $folder === 'spam')
+            ->withCount('replies')
             ->latest()
             ->paginate(20)
+            ->withQueryString() // keeps ?folder=spam on the page-number links
             ->through(fn (Contacts $contact) => [
                 'id' => $contact->id,
                 'name' => $contact->name,
@@ -31,12 +37,15 @@ class ContactController extends Controller
                 'preview' => Str::limit($contact->msg, 120),
                 'is_read' => $contact->read_at !== null,
                 'replies_count' => $contact->replies_count,
+                'spam_reason' => $contact->spam_reason,
                 'created_at' => $contact->created_at,
             ]);
 
         return Inertia::render('admin/contacts/Index', [
             'contacts' => $contacts,
-            'unreadCount' => Contacts::unread()->count(),
+            'folder' => $folder,
+            'unreadCount' => Contacts::inbox()->unread()->count(),
+            'spamCount' => Contacts::spam()->count(),
         ]);
     }
 
@@ -51,7 +60,7 @@ class ContactController extends Controller
         }
 
         return Inertia::render('admin/contacts/Show', [
-            'contact' => $contact->only(['id', 'name', 'email', 'msg', 'created_at']),
+            'contact' => $contact->only(['id', 'name', 'email', 'msg', 'is_spam', 'spam_reason', 'created_at']),
             'replies' => $contact->replies()->with('user:id,name')->get()
                 ->map(fn ($reply) => [
                     'id' => $reply->id,
@@ -99,15 +108,58 @@ class ContactController extends Controller
     }
 
     /**
+     * PATCH /admin/contacts/{contact}/spam
+     * Move a message to the spam folder, or back to the inbox ("Not spam").
+     */
+    public function updateSpam(Request $request, Contacts $contact): RedirectResponse
+    {
+        $request->validate(['is_spam' => ['required', 'boolean']]);
+        $isSpam = $request->boolean('is_spam');
+
+        $contact->update([
+            'is_spam' => $isSpam,
+            'spam_reason' => $isSpam ? 'Marked as spam by '.$request->user()->name : null,
+        ]);
+
+        if ($isSpam) {
+            Inertia::flash('toast', ['type' => 'success', 'message' => 'Moved to Spam.']);
+
+            return to_route('admin.contacts.index');
+        }
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => 'Moved to the inbox.']);
+
+        return to_route('admin.contacts.show', $contact);
+    }
+
+    /**
+     * DELETE /admin/contacts/spam
+     * Permanently delete everything in the spam folder (and any replies to those messages).
+     */
+    public function emptySpam(): RedirectResponse
+    {
+        $count = Contacts::spam()->count();
+
+        Contacts::spam()->delete(); // their replies are removed by the database (cascadeOnDelete)
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => "Deleted {$count} spam ".Str::plural('message', $count).'.']);
+
+        return to_route('admin.contacts.index', ['folder' => 'spam']);
+    }
+
+    /**
      * DELETE /admin/contacts/{contact}
-     * Delete a message (e.g. spam) and its reply history.
+     * Delete a message and its reply history.
      */
     public function destroy(Contacts $contact): RedirectResponse
     {
+        $wasSpam = $contact->is_spam;
+
         $contact->delete();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Message deleted.']);
 
-        return to_route('admin.contacts.index');
+        // go back to the folder the message was in
+        return to_route('admin.contacts.index', $wasSpam ? ['folder' => 'spam'] : []);
     }
 }

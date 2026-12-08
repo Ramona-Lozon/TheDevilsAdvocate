@@ -12,7 +12,7 @@
         <div id="about-con">
             
             <div id="zoe-box">
-                <img src="images/zoe.jpg" alt="The Devil's Advocate">
+                <img src="{{ asset('images/zoe.jpg') }}" alt="Zoe Beecham, founder of The Devil's Advocate">
             </div>
 
             <div id="description-box">
@@ -28,18 +28,10 @@
                     
             </article>
 
-                    <section id="bottom-nav">
-                        <button class="button">
-                            <a class="title-font" href="{{ route('home') }}">home</a>
-                        </button>
-                    
-                        <button class="button">
-                            <a class="title-font" href="{{ route('blog') }}">Blog</a>
-                        </button>
-                        
-                        <button class="button">
-                            <a class="title-font" href="{{ route('contact') }}">Contact</a>
-                        </button>
-                        
-                    </section>
+    {{-- links styled as buttons (a link inside a <button> is invalid and needs two Tab presses) --}}
+    <nav id="bottom-nav" aria-label="More pages">
+        <a class="button title-font" href="{{ route('home') }}">Home</a>
+        <a class="button title-font" href="{{ route('blog') }}">Blog</a>
+        <a class="button title-font" href="{{ route('contact') }}">Contact</a>
+    </nav>
 @endsection

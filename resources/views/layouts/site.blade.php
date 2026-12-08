@@ -7,6 +7,8 @@
     {{-- Adobe Fonts kit (capellina-caps), same as the old site --}}
     <link rel="stylesheet" href="https://use.typekit.net/fcp0bnp.css">
     @vite(['resources/sass/main.scss', 'resources/js/site.ts'])
+    {{-- page-specific scripts, added with @push('scripts') (e.g. Turnstile on the contact page) --}}
+    @stack('scripts')
 </head>
 <body>
     @include('partials.nav')
@@ -15,9 +17,10 @@
    
         <div id="hero-title-header">
             <div  id="hero-title">
-                <h3 class="title-font">
+                {{-- the page's main heading (screen reader users jump to it with the H key) --}}
+                <h1 class="title-font">
                     @yield('hero-title', "The Devil's Advocate")
-                        </h3>
+                        </h1>
                             </div>
                                 <picture class="banner">
                                     <source media="(max-width: 600px)" srcset="{{ asset('images/london-street-mobile.webp') }}">

@@ -32,11 +32,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('blogs', AdminBlogController::class)->only(['index', 'edit']);
 
-        // Contact form messages: list, read, reply by email, delete
+        // Contact form messages: inbox/spam folders, read, reply by email, mark as spam, delete
         Route::get('contacts', [AdminContactController::class, 'index'])->name('contacts.index');
-        Route::get('contacts/{contact}', [AdminContactController::class, 'show'])->name('contacts.show');
-        Route::post('contacts/{contact}/reply', [AdminContactController::class, 'reply'])->name('contacts.reply');
-        Route::delete('contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contacts.destroy');
+        Route::delete('contacts/spam', [AdminContactController::class, 'emptySpam'])->name('contacts.spam.empty');
+        Route::get('contacts/{contact}', [AdminContactController::class, 'show'])->name('contacts.show')->whereNumber('contact');
+        Route::post('contacts/{contact}/reply', [AdminContactController::class, 'reply'])->name('contacts.reply')->whereNumber('contact');
+        Route::patch('contacts/{contact}/spam', [AdminContactController::class, 'updateSpam'])->name('contacts.spam.update')->whereNumber('contact');
+        Route::delete('contacts/{contact}', [AdminContactController::class, 'destroy'])->name('contacts.destroy')->whereNumber('contact');
 
         // Add these once their controllers exist:
         // Route::resource('media', MediaController::class);

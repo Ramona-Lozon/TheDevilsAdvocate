@@ -11,9 +11,9 @@ $primary-font: "capellina-caps", serif;
 $secondary-font:"mazius";
 
 .title-font {
-    color: a.$secondary-color;
+    color: a.$text-color;
     font-family: "capellina-caps", serif;
-    font-size: 30px;
+    font-size: 1.875rem;
 }
 
 .plain-text {
@@ -21,9 +21,9 @@ $secondary-font:"mazius";
 }
 
 .paragraph-text {
-    color: a.$secondary-color;
+    color: a.$text-color;
     font-family: "mazius", serif;
-    font-size: 25px;
+    font-size: 1.5625rem;
 }
 
 //font-family: "capellina-caps", serif;

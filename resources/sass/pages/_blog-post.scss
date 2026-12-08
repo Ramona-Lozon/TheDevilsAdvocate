@@ -2,6 +2,9 @@
 @use '../components/fonts' as f;
 
 .blog-content-box {
+    // same as the About page: 80% of the screen width, centred
+    width: 80vw;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -9,7 +12,7 @@
 }
 
 .blog-content {
-    width: 90vw;
+    width: 100%; // fills .blog-content-box, which sets the page width
 }
 
 .blog-link-box {
@@ -25,7 +28,7 @@
     align-items: center;
 
     .img-box {
-        margin: 20px;
+        margin: 1.25rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -46,7 +49,7 @@
 
 .dynamic-text.image-left { flex-direction: row-reverse; }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 
 .dynamic-text {
     flex-direction: column;
@@ -62,7 +65,7 @@
     }
 
         .dynamic-box {
-                        margin-top: 30px;
+                        margin-top: 1.875rem;
         .dynamic-content {
             text-align: center;
         }

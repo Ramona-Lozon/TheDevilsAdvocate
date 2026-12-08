@@ -6,5 +6,5 @@
         <source media="(max-width: 1024px)" srcset="{{ asset($media->tablet_path) }}">
     @endif
     <img src="{{ asset($media->desktop_path ?? $media->original_path) }}"
-         alt="{{ $media->alt }}" class="{{ $class ?? '' }}">
+         alt="{{ ($decorative ?? false) ? '' : $media->alt }}" class="{{ $class ?? '' }}">
 </picture>
