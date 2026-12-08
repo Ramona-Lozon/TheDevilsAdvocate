@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Mail\ContactReplyMail;
+use App\Models\ContactReply;
 use App\Models\Contacts;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -62,7 +63,7 @@ class ContactController extends Controller
         return Inertia::render('admin/contacts/Show', [
             'contact' => $contact->only(['id', 'name', 'email', 'msg', 'is_spam', 'spam_reason', 'created_at']),
             'replies' => $contact->replies()->with('user:id,name')->get()
-                ->map(fn ($reply) => [
+                ->map(fn (ContactReply $reply) => [
                     'id' => $reply->id,
                     'subject' => $reply->subject,
                     'body' => $reply->body,

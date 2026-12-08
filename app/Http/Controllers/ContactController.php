@@ -23,7 +23,7 @@ class ContactController extends Controller
             return to_route('contact')->with('status', 'Thanks! Your message has been sent.');
         }
 
-        $validated = $request->validate([
+        $request->validate([
             'name' => ['required', 'string', 'max:100'],
             // rfc: a properly formed address; dns: its domain can actually receive email
             'email' => ['required', 'email:rfc,dns', 'max:255'],
@@ -36,7 +36,12 @@ class ContactController extends Controller
             'cf-turnstile-response.required' => 'Please complete the verification before sending.',
         ]);
 
-        $data = collect($validated)->only(['name', 'email', 'msg'])->all();
+        // the validated fields as plain strings (the Turnstile token isn't saved)
+        $data = [
+            'name' => $request->string('name')->toString(),
+            'email' => $request->string('email')->toString(),
+            'msg' => $request->string('msg')->toString(),
+        ];
 
         // Likely spam still gets the normal "thanks" message (so bots learn nothing),
         // but is saved to the CMS's Spam folder instead of the inbox.
@@ -65,7 +70,7 @@ class ContactController extends Controller
         }
 
         try {
-            return now()->timestamp - (int) decrypt($token);
+            return now()->getTimestamp() - (int) decrypt($token);
         } catch (DecryptException) {
             return null;
         }

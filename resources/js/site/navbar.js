@@ -65,7 +65,12 @@ export function navbar() {
 
     hamburger.addEventListener('click', (e) => {
         e.stopPropagation();
-        isOpen() ? closeMenu() : openMenu();
+
+        if (isOpen()) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
 
     // Escape closes the menu and puts focus back on the button

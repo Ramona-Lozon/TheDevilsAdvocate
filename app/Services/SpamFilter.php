@@ -52,6 +52,9 @@ class SpamFilter
      */
     private function countLinks(string $text): int
     {
-        return preg_match_all('~https?://\S+|www\.\S+|\[url[=\]]|<a\s~i', $text);
+        $count = preg_match_all('~https?://\S+|www\.\S+|\[url[=\]]|<a\s~i', $text);
+
+        // preg_match_all only returns false if the pattern itself is broken
+        return $count === false ? 0 : $count;
     }
 }

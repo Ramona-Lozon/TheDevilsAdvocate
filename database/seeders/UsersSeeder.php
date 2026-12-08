@@ -11,16 +11,17 @@ class UsersSeeder extends Seeder
     /**
      * Run the database seeds.
      *
-     * Zoe's login details live in .env (ADMIN_EMAIL / ADMIN_PASSWORD),
-     * never in this file, so they're never committed to git.
+     * Zoe's login details live in .env (ADMIN_EMAIL / ADMIN_PASSWORD), never in this
+     * file, so they're never committed to git. They're read through config/admin.php:
+     * env() returns null once the config is cached, so code should never call it directly.
      */
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL');
-        $password = env('ADMIN_PASSWORD');
+        $email = config('admin.email');
+        $password = config('admin.password');
 
         // Stop with a clear message instead of creating a broken account
-        if (! $email || ! $password) {
+        if (! is_string($email) || $email === '' || ! is_string($password) || $password === '') {
             throw new RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env before seeding.');
         }
 
