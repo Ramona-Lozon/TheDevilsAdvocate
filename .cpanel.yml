@@ -9,7 +9,8 @@
 #   1. Create APP_PATH/.env in File Manager (it's git-ignored, so it doesn't dirty the working tree).
 #   2. Back up and clear out the old site's files in public_html (see the deploy checklist).
 #
-# Nothing here ever wipes the database: it only runs new migrations, and seeds once.
+# The database is only rebuilt on the very first deploy (see the Database step); after that,
+# deploys only add new migrations and never wipe existing data.
 deployment:
   tasks:
     # ---- Paths. Change these if the account, repo folder or web root are different. ----
@@ -37,13 +38,17 @@ deployment:
     # ---- Clear old cached settings so the current .env and code are used. ----
     - $PHP $APP_PATH/artisan optimize:clear 2>&1
 
-    # ---- Database. "migrate" only adds new tables/columns and keeps existing data.
-    #      Never use migrate:fresh here: it would delete Zoe's posts and messages. ----
-    - $PHP $APP_PATH/artisan migrate --force 2>&1
-
-    # ---- First deploy only: create Zoe's account, the media library and the first posts.
-    #      The marker file (git-ignored) stops this from running again on later deploys. ----
-    - test -f $APP_PATH/storage/app/.seeded || ( $PHP $APP_PATH/artisan db:seed --force 2>&1 && touch $APP_PATH/storage/app/.seeded )
+    # ---- Database ----
+    # "migrate:status" only succeeds once Laravel has set up this database (it needs Laravel's
+    # own "migrations" table). So:
+    #   - FIRST deploy (the old site's database, no "migrations" table): migrate:fresh --seed
+    #     drops the old site's tables, builds the new ones and adds Zoe's account and first posts.
+    #     Export a backup of the old database in phpMyAdmin before deploying!
+    #   - EVERY deploy after that: plain "migrate", which only adds new tables/columns and
+    #     keeps Zoe's posts and messages.
+    # Checking the database itself (not a marker file) means re-cloning the repo in cPanel can
+    # never trigger a wipe of the live site.
+    - if $PHP $APP_PATH/artisan migrate:status > /dev/null 2>&1; then echo "Existing Laravel database, running new migrations only"; $PHP $APP_PATH/artisan migrate --force 2>&1; else echo "No Laravel tables yet, first install, building the database"; $PHP $APP_PATH/artisan migrate:fresh --seed --force 2>&1; fi
 
     # ---- Cache config, routes and views for speed (also locks in the .env values). ----
     - $PHP $APP_PATH/artisan optimize 2>&1
