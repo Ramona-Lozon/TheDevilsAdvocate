@@ -15,7 +15,11 @@ deployment:
     tasks:
         # ---- Paths. Change these if the account, repo folder or web root are different. ----
         - export APP_PATH=/home/thede519/repositories/TheDevilsAdvocate
-        - export DEPLOY_PATH=/home/thede519/public_html
+        # Where the public files (index.php, images, CSS/JS) go. For now this is a test folder that
+        # no domain points at, so deploying can't affect the old site in public_html.
+        # On launch day, either point the domain's document root at this folder in cPanel,
+        # or change this to /home/thede519/public_html (after clearing out the old site's files).
+        - export DEPLOY_PATH=/home/thede519/tda_public
         - export PHP=/usr/local/bin/php
         - export COMPOSER_PHAR=/home/thede519/composer.phar
         - export COMPOSER_HOME=/home/thede519/.composer
@@ -47,14 +51,17 @@ deployment:
         # ---- Database ----
         # "migrate:status" only succeeds once Laravel has set up this database (it needs Laravel's
         # own "migrations" table). So:
-        #   - FIRST deploy (the old site's database, no "migrations" table): migrate:fresh --seed
-        #     drops the old site's tables, builds the new ones and adds Zoe's account and first posts.
-        #     Export a backup of the old database in phpMyAdmin before deploying!
-        #   - EVERY deploy after that: plain "migrate", which only adds new tables/columns and
-        #     keeps Zoe's posts and messages.
+        #   - FIRST deploy (no "migrations" table): "migrate" builds all the tables, then "db:seed"
+        #     adds Zoe's account, the media library and the first posts.
+        #   - EVERY deploy after that: "migrate" only, which adds new tables/columns and keeps
+        #     Zoe's posts and messages.
+        # Nothing here can delete data: destructive commands like migrate:fresh are blocked on the
+        # live site anyway (DB::prohibitDestructiveCommands in AppServiceProvider). The database in
+        # .env must be a new, EMPTY one: if it still holds another site's tables, "migrate" stops
+        # with "table already exists" instead of touching them.
         # Checking the database itself (not a marker file) means re-cloning the repo in cPanel can
-        # never trigger a wipe of the live site.
-        - if $PHP $APP_PATH/artisan migrate:status > /dev/null 2>&1; then echo "Existing Laravel database, running new migrations only"; $PHP $APP_PATH/artisan migrate --force 2>&1; else echo "No Laravel tables yet, first install, building the database"; $PHP $APP_PATH/artisan migrate:fresh --seed --force 2>&1; fi
+        # never cause the seeders to run twice.
+        - if $PHP $APP_PATH/artisan migrate:status > /dev/null 2>&1; then echo "Existing Laravel database, running new migrations only"; $PHP $APP_PATH/artisan migrate --force 2>&1; else echo "No Laravel tables yet, first install, building and seeding the database"; $PHP $APP_PATH/artisan migrate --force 2>&1; $PHP $APP_PATH/artisan db:seed --force 2>&1; fi
 
         # ---- Now that the tables exist: clear the data cache, then cache config, routes and
         #      views for speed (this also locks in the .env values). ----
@@ -62,6 +69,7 @@ deployment:
         - $PHP $APP_PATH/artisan optimize 2>&1
 
         # ---- Copy public files into the web root. ----
+        - mkdir -p $DEPLOY_PATH
         # Images, fonts, favicon, robots.txt (everything except index.php, .htaccess and build, handled below).
         - cd $APP_PATH/public && find . -mindepth 1 -maxdepth 1 ! -name index.php ! -name .htaccess ! -name build -exec cp -R {} $DEPLOY_PATH/ \;
         # Built CSS/JS: copied fresh each time (swapped in at the end, so old builds don't pile up).
