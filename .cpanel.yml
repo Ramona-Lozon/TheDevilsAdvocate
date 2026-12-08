@@ -2,24 +2,18 @@
 # Deploys The Devil's Advocate on cPanel (Git Version Control > Manage > Pull or Deploy > "Deploy HEAD Commit").
 #
 # There's no Terminal on this host, so this file does the whole server setup.
-# The app runs from the folder cPanel cloned the repo into (APP_PATH), and the files
-# visitors download (images, fonts, built CSS/JS) are copied into the web root (DEPLOY_PATH).
+# The site runs straight from the folder cPanel cloned the repo into (APP_PATH): the domain's
+# document root should be APP_PATH/public (set in cPanel > Domains), the same way the portfolio
+# site is set up. Nothing is copied anywhere else, and the old site in public_html is never touched.
 #
-# Before the FIRST deploy:
-#   1. Create APP_PATH/.env in File Manager (it's git-ignored, so it doesn't dirty the working tree).
-#   2. Back up and clear out the old site's files in public_html (see the deploy checklist).
+# Before the FIRST deploy, create APP_PATH/.env in File Manager (it's git-ignored, so it doesn't
+# dirty the working tree) and point it at a new, EMPTY database.
 #
-# The database is only rebuilt on the very first deploy (see the Database step); after that,
-# deploys only add new migrations and never wipe existing data.
+# Deploys never delete data: they only add new migrations, and seed once on the first install.
 deployment:
     tasks:
         # ---- Paths. Change these if the account, repo folder or web root are different. ----
         - export APP_PATH=/home/thede519/repositories/TheDevilsAdvocate
-        # Where the public files (index.php, images, CSS/JS) go. For now this is a test folder that
-        # no domain points at, so deploying can't affect the old site in public_html.
-        # On launch day, either point the domain's document root at this folder in cPanel,
-        # or change this to /home/thede519/public_html (after clearing out the old site's files).
-        - export DEPLOY_PATH=/home/thede519/tda_public
         - export PHP=/usr/local/bin/php
         - export COMPOSER_PHAR=/home/thede519/composer.phar
         - export COMPOSER_HOME=/home/thede519/.composer
@@ -67,18 +61,6 @@ deployment:
         #      views for speed (this also locks in the .env values). ----
         - $PHP $APP_PATH/artisan cache:clear 2>&1
         - $PHP $APP_PATH/artisan optimize 2>&1
-
-        # ---- Copy public files into the web root. ----
-        - mkdir -p $DEPLOY_PATH
-        # Images, fonts, favicon, robots.txt (everything except index.php, .htaccess and build, handled below).
-        - cd $APP_PATH/public && find . -mindepth 1 -maxdepth 1 ! -name index.php ! -name .htaccess ! -name build -exec cp -R {} $DEPLOY_PATH/ \;
-        # Built CSS/JS: copied fresh each time (swapped in at the end, so old builds don't pile up).
-        - rm -rf $DEPLOY_PATH/build.new && cp -R $APP_PATH/public/build $DEPLOY_PATH/build.new
-        - rm -rf $DEPLOY_PATH/build && mv $DEPLOY_PATH/build.new $DEPLOY_PATH/build
-        # index.php: same file, but pointing at the app in APP_PATH instead of the folder above it.
-        - sed "s|__DIR__.'/../|'$APP_PATH/|g" $APP_PATH/public/index.php > $DEPLOY_PATH/index.php
-        # .htaccess: add Laravel's rules once, keeping any lines cPanel added (e.g. the PHP version).
-        - grep -qF "RewriteRule ^ index.php" $DEPLOY_PATH/.htaccess 2>/dev/null || cat $APP_PATH/public/.htaccess >> $DEPLOY_PATH/.htaccess
 
         - echo "Deploy finished."
         - tail -n 20 $APP_PATH/storage/logs/laravel.log 2>/dev/null || true
