@@ -15,6 +15,47 @@
     width: 100%; // fills .blog-content-box, which sets the page width
 }
 
+// Formatting from the CMS editor: links, bold, italics and lists inside post text
+.blog-content,
+.dynamic-content {
+    a {
+        // lighter than the body text so links stand out, and underlined so
+        // they don't rely on colour alone
+        color: a.$focus-color;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+
+        &:hover {
+            text-decoration-thickness: 0.12em;
+        }
+
+        &:focus-visible {
+            outline: 0.1875rem solid a.$focus-color;
+            outline-offset: 0.1875rem;
+        }
+    }
+
+    ul,
+    ol {
+        padding-left: 1.5em;
+    }
+
+    li > p {
+        margin: 0.25em 0; // the editor wraps list items in <p>
+    }
+}
+
+// keep the text level with the top/bottom of the image beside it
+.dynamic-content {
+    > :first-child {
+        margin-top: 0;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
 .blog-link-box {
     display: flex;
     flex-direction: column;

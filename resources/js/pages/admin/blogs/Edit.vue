@@ -1,31 +1,15 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, router } from '@inertiajs/vue3';
+import { ExternalLink, Trash2 } from '@lucide/vue';
+import BlogForm from '@/components/blog/BlogForm.vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import type { BlogFormFields, BlogStatus, MediaItem } from '@/types/blog';
 
-type Media = {
-    id: number;
-    name: string;
-    alt: string;
-    original_path: string;
-    desktop_path: string | null;
-};
-
-// These come from BlogController@edit: Inertia::render('admin/blogs/Edit', ['blog' => ..., 'media' => ...])
+// These come from Admin\BlogController@edit
 const props = defineProps<{
-    blog: {
-        id: number;
-        title: string;
-        hero_image: Media | null;
-        sections: {
-            id: number;
-            position: number;
-            heading: string | null;
-            content: string;
-            image_position: string | null;
-            image: Media | null;
-        }[];
-        links: { id: number; label: string; url: string }[];
-    };
-    media: Media[];
+    blog: BlogFormFields & { id: number; status: BlogStatus };
+    media: MediaItem[];
 }>();
 
 defineOptions({
@@ -34,46 +18,72 @@ defineOptions({
     },
 });
 
-const src = (m: Media) => `/${m.desktop_path ?? m.original_path}`;
+const statusLabel: Record<BlogStatus, string> = {
+    draft: 'Draft',
+    scheduled: 'Scheduled',
+    published: 'Published',
+};
+
+function deletePost() {
+    if (
+        confirm(
+            `Delete "${props.blog.title}"? Its sections and links will be deleted too. This can't be undone.`,
+        )
+    ) {
+        router.delete(`/admin/blogs/${props.blog.id}`);
+    }
+}
 </script>
 
 <template>
-    <Head :title="`Edit: ${props.blog.title}`" />
+    <Head :title="`Edit: ${blog.title}`" />
 
-    <!-- Read-only for now: this shows the data arriving from Laravel.
-         The editing form (useForm, add/remove sections, image picker) comes next. -->
-    <div class="flex flex-col gap-6 p-4">
-        <h1 class="text-xl font-semibold">{{ blog.title }}</h1>
-
-        <img
-            v-if="blog.hero_image"
-            :src="src(blog.hero_image)"
-            :alt="blog.hero_image.alt"
-            class="max-h-48 w-fit rounded-lg"
-        />
-
-        <section
-            v-for="section in blog.sections"
-            :key="section.id"
-            class="rounded-xl border p-4"
+    <div class="flex flex-col gap-4 p-4">
+        <div
+            class="flex max-w-4xl flex-wrap items-center justify-between gap-3"
         >
-            <p class="mb-2 text-sm text-muted-foreground">
-                Section {{ section.position }}
-                <span v-if="section.image">
-                    · image: {{ section.image.name }} ({{
-                        section.image_position
-                    }})
-                </span>
-            </p>
-            <p class="whitespace-pre-line">{{ section.content }}</p>
-        </section>
+            <div class="flex items-center gap-3">
+                <h1 class="text-xl font-semibold">{{ blog.title }}</h1>
+                <Badge
+                    :variant="
+                        blog.status === 'published' ? 'default' : 'outline'
+                    "
+                >
+                    {{ statusLabel[blog.status] }}
+                </Badge>
+            </div>
+            <div class="flex gap-2">
+                <Button
+                    v-if="blog.status === 'published'"
+                    variant="outline"
+                    size="sm"
+                    as-child
+                >
+                    <a
+                        :href="`/blog/${blog.slug}`"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <ExternalLink />
+                        View on site
+                        <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                </Button>
+                <Button variant="destructive" size="sm" @click="deletePost">
+                    <Trash2 />
+                    Delete
+                </Button>
+            </div>
+        </div>
 
-        <p v-if="blog.links.length" class="text-sm text-muted-foreground">
-            Links: {{ blog.links.map((l) => l.label).join(', ') }}
-        </p>
-
-        <p class="text-sm text-muted-foreground">
-            {{ media.length }} images available in the media library.
-        </p>
+        <!-- :key makes the form start fresh from the saved values after each save -->
+        <BlogForm
+            :key="JSON.stringify(blog)"
+            :initial="blog"
+            :media="media"
+            :action="`/admin/blogs/${blog.id}`"
+            method="put"
+            submit-label="Save changes"
+        />
     </div>
 </template>
